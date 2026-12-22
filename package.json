@@ -1,0 +1,9 @@
+{
+  "name": "night-train-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "node tools/preview.mjs",
+    "test": "node --test tests/site.test.mjs"
+  }
+}

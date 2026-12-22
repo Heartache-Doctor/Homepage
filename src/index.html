@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lin Chen · AI and Human Interaction</title>
+  <!-- STYLES -->
+</head>
+<body>
+  <main>
+    <section id="about" aria-label="About">
+      <nav aria-label="Main">
+        <button id="music" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.4" fill="none"/>
+            <path class="play" d="M9 6.6V17.4L17 12Z" fill="currentColor"/>
+            <path class="pause" d="M9 7V17M15 7V17" stroke="currentColor" stroke-width="2.8"/>
+          </svg>
+          <span><span id="song"></span><span id="musicText">Click for sound</span></span>
+        </button>
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#cv">CV</a>
+      </nav>
+
+      <div class="carriage">
+        <div id="art" role="img" aria-label="A long-haired man with glasses in a warm train carriage looking across a river at the city."></div>
+        <div id="pane">
+          <button id="hello" type="button" aria-label="Say hello" aria-controls="subtitle"></button>
+          <div id="subtitle" role="status" aria-atomic="true"></div>
+        </div>
+      </div>
+
+      <div class="settings" role="group" aria-label="Train scene controls">
+        <div id="climates" role="group" aria-label="Weather">
+          <button type="button" data-climate="rain">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14a4 4 0 0 1-.4-8 7 7 0 0 1 13.1 1 3.6 3.6 0 1 1 .4 7zM8 17l-1 3m6-3-1 4m6-4-1 3"/></svg>
+            Rain
+          </button>
+          <button type="button" data-climate="snow">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M2.5 6.5l19 11m-19 0 19-11M9 3l3 3 3-3M9 21l3-3 3 3M3 10l4-1-1-4M18 19l-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1"/></svg>
+            Snow
+          </button>
+          <button type="button" data-climate="cloud">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16a4 4 0 0 1-.4-8 7 7 0 0 1 13.1 1 3.6 3.6 0 1 1 .4 7zM7 20h11"/></svg>
+            Overcast
+          </button>
+          <button type="button" data-climate="clear">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.8"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+            Clear
+          </button>
+        </div>
+        <div class="clockrow">
+          <span id="time">--:--</span>
+          <input id="hour" type="range" min="0" max="1439" step="1" aria-label="Time of day">
+          <select id="speed" aria-label="Time mode">
+            <option value="local">Local time</option>
+            <option value="fast">Fast-forward</option>
+            <option value="hold">Fixed time</option>
+          </select>
+          <button id="pause" type="button">Pause scene</button>
+        </div>
+      </div>
+
+      <div class="bio">
+        <h1>Lin Chen</h1>
+        <p>I’m an AI student interested in how people interact with AI and how language models express personality.</p>
+      </div>
+    </section>
+
+    <div class="reading">
+      <section id="research">
+        <h2>Research</h2>
+        <div>
+          <article>
+            <h3>Personality in language models</h3>
+            <p>How consistent are a model’s responses when the same question is asked in different situations?</p>
+          </article>
+          <article>
+            <h3>How models interpret situations</h3>
+            <p>When people and language models read the same scene, which details shape their impressions?</p>
+          </article>
+        </div>
+      </section>
+      <section id="cv">
+        <h2>CV</h2>
+        <div>
+          <h3>Education &amp; experience</h3>
+          <p>Education, experience and a downloadable CV will be added here.</p>
+          <a href="#about">Back to top</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    Solo piano studies · It Must Be Love (Baden Powell &amp; Vinícius de Moraes) · Soirée (Earl Zindars)<br>
+    Piano samples from <a href="https://github.com/Tonejs/audio/tree/master/salamander">Salamander Grand Piano</a> by Alexander Holm,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Samples transposed, sequenced and mixed for this demo.
+  </footer>
+  <!-- SCRIPTS -->
+</body>
+</html>
