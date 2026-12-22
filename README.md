@@ -4,7 +4,7 @@ This is the English-only C14 homepage. It is a single page with About, Research 
 
 **Open [index.html](index.html) directly in a modern browser.** It contains the artwork, piano loops, beat maps, font, styles and scripts. It works offline, including when copied to another folder on its own. The two credit links in the footer open external websites.
 
-**Before publishing**, replace the sample name “Lin Chen”, biography, research descriptions and CV placeholder in [src/index.html](src/index.html). No résumé PDF is included. Update both the page title and the heading. The portrait reads the name from `.bio h1`. Its second line is separate copy in [greeting.js](src/scripts/greeting.js).
+**Before publishing**, review the biography, research descriptions and CV placeholder in [src/index.html](src/index.html). No résumé PDF is included. The portrait reads Jin Song’s name from `.bio h1`. Its second line is separate copy in [greeting.js](src/scripts/greeting.js).
 
 ## Edit and preview
 
@@ -43,7 +43,7 @@ The six browser scripts share one classic script scope in the order listed above
 
 ## Interaction checks
 
-- **Greeting.** Click or tap the portrait, or focus it with Tab and press Enter or Space. The passenger looks up and introduces himself in two captions. Activate him again within 30 seconds of the first greeting to see a line about the current scene. There are four time periods for each of four weather conditions. Escape, a click elsewhere or a timeout clears the caption.
+- **Greeting.** Click or tap the portrait, or focus it with Tab and press Enter or Space. Every exchange starts with “Hey, I’m Jin Song.” Activate the portrait again within 4.8 seconds to see Jin’s research introduction on the first exchange of the visit, or a remark about the current weather and time on later exchanges. When the greeting starts fading, the next click starts a fresh greeting. Escape, moving focus away, clicking elsewhere or hiding the tab also ends the current exchange.
 - **Weather.** Each page load randomly selects Rain, Snow, Overcast or Clear. The controls allow manual changes. The page never requests location or weather data.
 - **Clock.** Local time follows the visitor’s system time zone. Dragging the slider enters Fixed time. Fast-forward runs through a day in about 192 seconds. Select Local time to return to the system clock.
 - **Music.** The passenger starts with the earbud in. The page attempts autoplay. If the browser blocks sound, the player shows “Click for sound” until a user gesture. Pausing music removes the earbud. Resuming puts it back. Changing weather or time preserves a manual pause.

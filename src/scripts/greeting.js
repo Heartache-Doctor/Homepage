@@ -46,47 +46,44 @@ const greeting=(()=>{
  }
  fit()
  new ResizeObserver(fit).observe(scene)
- let phase='',lastHello=-Infinity,timer,clearTimer
+ let introduction=true,followUp=null,timer,clearTimer
  let start=-Infinity,end=-Infinity,ack=-Infinity
- function close(){
+ function dismiss(){
+   if(end!==Infinity)return
+   followUp=null
    clearTimeout(timer)
-   phase=''
    end=performance.now()
    text.classList.remove('is-talking')
    clearTimer=setTimeout(()=>text.replaceChildren(),320)
  }
- function say(words,duration,next=close){
+ function say(words){
    clearTimeout(timer)
    clearTimeout(clearTimer)
    const line=document.createElement('span')
    line.textContent=words
    text.replaceChildren(line)
    text.classList.add('is-talking')
-   timer=setTimeout(next,duration)
+   timer=setTimeout(dismiss,4800)
  }
  function respond(){
    const now=performance.now()
-   if(phase==='remark'){lastHello=-Infinity;close();return}
-   if(!phase)start=now
+   if(end!==Infinity)start=now
    end=Infinity
    ack=now
-   if(phase||now-lastHello<30000){
-     phase='remark'
-     lastHello=-Infinity
-     const period=clock<5||clock>=20?3:clock<10?0:clock<17?1:2
-     say(remarks[weather][period],4800)
-   }else{
-     phase='hello'
-     lastHello=now
-     say(hello,2900,()=>say(intro,4300))
+   if(!followUp){
+     followUp=introduction?'intro':'weather'
+     introduction=false
+     say(hello)
+     return
    }
+   const period=clock<5||clock>=20?3:clock<10?0:clock<17?1:2
+   say(followUp==='intro'?intro:remarks[weather][period])
+   followUp=null
  }
  button.addEventListener('click',respond)
- function dismiss(){
-   if(!phase)return
-   lastHello=-Infinity
-   close()
- }
+ window.addEventListener('pageshow',e=>{
+   if(e.persisted){dismiss();introduction=true}
+ })
  document.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()})
  document.addEventListener('pointerdown',e=>{if(!button.contains(e.target))dismiss()})
  button.addEventListener('blur',dismiss)
