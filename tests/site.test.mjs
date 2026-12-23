@@ -64,12 +64,12 @@ test('the preview and portable build include the same scene and navigation sourc
 test('the Home greeting keeps its introduction and all 16 original weather replies', () => {
   // Pinned to the original root HTML before the navigation merge.
   const replies = {
-    rain: ['Morning. The rain’s racing us.', 'Which raindrop will get there first?',
+    rain: ["Morning. The rain's racing us.", 'Which raindrop will get there first?',
       'The rain gives every light a tail.', 'Hear that rain against the glass?'],
-    snow: ['Morning. It’s snowing outside.', 'Look, the snow’s flying backwards.',
-      'The streetlights turn the snow gold.', 'Even the station’s quiet in the snow.'],
-    cloud: ['Morning. The sun’s still asleep.', 'That cloud’s been with us for miles.',
-      'Still a little light under those clouds.', 'The moon’s hiding tonight.'],
+    snow: ["Morning. It's snowing outside.", "Look, the snow's flying backwards.",
+      'The streetlights turn the snow gold.', "Even the station's quiet in the snow."],
+    cloud: ["Morning. The sun's still asleep.", "That cloud's been with us for miles.",
+      'Still a little light under those clouds.', "The moon's hiding tonight."],
     clear: ['Morning. We caught the first light.', 'The sun feels good in this seat.',
       'There goes the sun, past the bridge.', 'Do you like the window seat at night, too?']
   }
@@ -100,7 +100,7 @@ test('the Home greeting keeps its introduction and all 16 original weather repli
   new Script(read('src/scripts/greeting.js').toString()).runInNewContext(context)
   function exchange(expected) {
     click()
-    assert.equal(caption, 'Hey, I’m Jin Song.')
+    assert.equal(caption, "Hey, I'm Jin Song.")
     click()
     assert.equal(caption, expected)
   }

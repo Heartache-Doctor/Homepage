@@ -3,27 +3,27 @@
 const greeting=(()=>{
  const scene=$('art'),pane=$('pane'),button=$('hello'),text=$('subtitle')
  const name=document.querySelector('.bio h1').textContent.trim()
- const hello='Hey, I’m '+name+'.'
+ const hello="Hey, I'm "+name+'.'
  const intro='I study how AI behaves.'
  // The time bands are morning, daytime, evening, then night.
  const remarks={
    rain:[
-     'Morning. The rain’s racing us.',
+     "Morning. The rain's racing us.",
      'Which raindrop will get there first?',
      'The rain gives every light a tail.',
      'Hear that rain against the glass?'
    ],
    snow:[
-     'Morning. It’s snowing outside.',
-     'Look, the snow’s flying backwards.',
+     "Morning. It's snowing outside.",
+     "Look, the snow's flying backwards.",
      'The streetlights turn the snow gold.',
-     'Even the station’s quiet in the snow.'
+     "Even the station's quiet in the snow."
    ],
    cloud:[
-     'Morning. The sun’s still asleep.',
-     'That cloud’s been with us for miles.',
+     "Morning. The sun's still asleep.",
+     "That cloud's been with us for miles.",
      'Still a little light under those clouds.',
-     'The moon’s hiding tonight.'
+     "The moon's hiding tonight."
    ],
    clear:[
      'Morning. We caught the first light.',
