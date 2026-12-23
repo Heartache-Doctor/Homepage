@@ -44,7 +44,7 @@ On Windows, use `npm.cmd` in place of `npm` if PowerShell blocks the npm script.
 | [src/styles/navigation.css](src/styles/navigation.css) | Navigation, panel layout, train layers and responsive scene crop |
 | [src/scripts/portrait.js](src/scripts/portrait.js) | SVG layers for the passenger, eyes, hand, earbud and cord |
 | [src/scripts/carriage.js](src/scripts/carriage.js) | Train, windows, city, river, bridge and grain |
-| [src/scripts/music.js](src/scripts/music.js) | Web Audio playback, autoplay fallback, track selection and beat lookup |
+| [src/scripts/music.js](src/scripts/music.js) | Web Audio playback, track selection and beat lookup |
 | [src/scripts/weather.js](src/scripts/weather.js) | Random weather, palettes, clouds, rain and snow |
 | [src/scripts/greeting.js](src/scripts/greeting.js) | English dialogue, timing, dismissal, gaze and nod |
 | [src/scripts/motion.js](src/scripts/motion.js) | Local clock, sky, animation loop, earphone gesture and startup |
@@ -61,7 +61,7 @@ The browser scripts share one classic script scope. [tools/render.mjs](tools/ren
 - **Greeting.** Click or tap the portrait, or focus it with Tab and press Enter or Space. Every exchange starts with “Hey, I’m Jin Song.” Activate the portrait again within 4.8 seconds to see Jin’s research introduction on the first exchange of the visit, or a remark about the current weather and time on later exchanges. When the greeting starts fading, the next click starts a fresh greeting. Escape, moving focus away, clicking elsewhere or hiding the tab also ends the current exchange.
 - **Weather.** Each page load randomly selects Rain, Snow, Overcast or Clear. The controls allow manual changes. The page never requests location or weather data.
 - **Clock.** Local time follows the visitor’s system time zone. Dragging the slider enters Fixed time. Fast-forward runs through a day in about 192 seconds. Select Local time to return to the system clock.
-- **Music.** The passenger starts with the earbud in. The page attempts autoplay. If the browser blocks sound, the player shows “Click for sound” until a user gesture. Pausing music removes the earbud. Resuming puts it back. Changing weather or time preserves a manual pause.
+- **Music.** The page opens in silence and the passenger has no earbud in. Playing music puts the earbud in. Pausing removes it. The player works on every view, and Home always matches it on return. Changing weather or time preserves the choice.
 - **Motion.** Pause scene controls visual motion independently of music. A system preference for reduced motion starts the scene paused. The text interaction remains available.
 
 After changing the layout, check a narrow phone and a desktop viewport. Verify that the portrait responds inside the center window, captions stay legible and the controls fit. Test the slider on both sides of 06:00 and 18:00 with sound enabled. These browser checks complement the automated tests.
@@ -70,5 +70,5 @@ After changing the layout, check a narrow phone and a desktop viewport. Verify t
 
 - [assets/art](assets/art) contains the finished passenger and hand illustrations. The original personal photos are unnecessary for the build and are excluded.
 - [assets/audio](assets/audio) contains the approved solo piano loops. `It-Must-Be-Love.wav` plays from 06:00 to just before 18:00. `Soiree.wav` plays overnight. The loops use rendered piano samples. Each array in [beats.json](assets/audio/beats.json) contains 96 beat positions in seconds and the loop endpoint. Keep each WAV paired with its timing data so the head movement stays in sync.
-- The arrangements use [Salamander Grand Piano](https://github.com/Tonejs/audio/tree/master/salamander) samples by Alexander Holm under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The samples were transposed, filtered, sequenced and mixed. The visible footer credit was removed at Jin’s request. The attribution remains in [music.js](src/scripts/music.js), which is embedded in the page source. Decide on a visible credit before publishing. Check permissions for the underlying compositions separately before public distribution.
+- Check permissions for the underlying compositions before public distribution.
 - [Instrument Sans](assets/fonts/instrument-sans/) is a local variable Latin font from `@fontsource-variable/instrument-sans` 5.3.1. The [SIL Open Font License](assets/fonts/instrument-sans/OFL.txt) is included in the portable page.

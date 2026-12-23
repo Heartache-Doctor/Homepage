@@ -1,15 +1,12 @@
 // Short solo piano arrangements of the two Bill Evans selections.
-// Piano samples: Alexander Holm, Salamander Grand Piano, CC BY 3.0.
-// https://github.com/Tonejs/audio/tree/master/salamander
-// https://creativecommons.org/licenses/by/3.0/
-// Samples transposed, filtered, sequenced and mixed with room response.
+// Silent until the visitor presses Play. The earbud follows the same choice.
 const repertoire={
  day:{name:'It Must Be Love',content:'__DAY__'},
  night:{name:'Soirée',content:'__NIGHT__'}
 }
 const beatTimes=__TIMING__
-let context,meter,master,score=null,playing=false,wearing=true
-let wanted=true,ready=false,booted=false,freezeTimer,failed=false
+let context,meter,master,score=null,playing=false,wearing=false
+let wanted=false,ready=false,booted=false,freezeTimer,failed=false
 function beatAt(times,elapsed){
  let lo=0,hi=times.length-1
  const t=Math.max(0,elapsed)%times[hi]
@@ -29,7 +26,7 @@ function musicPosition(){
 function showPlayer(){
  playing=!!(ready&&wanted&&context?.state==='running')
  $('music').setAttribute('aria-pressed',String(playing))
- $('musicText').textContent=failed?'Retry audio':playing?'Pause music':wanted?'Click for sound':'Play music'
+ $('musicText').textContent=failed?'Retry audio':playing?'Pause music':'Play music'
  $('music').title=$('musicText').textContent+' · '+repertoire[score].name
  $('music').setAttribute('aria-label',$('music').title)
 }
@@ -94,7 +91,8 @@ async function bootMusic(){
   master.gain.value=0
   meter=context.createAnalyser()
   master.connect(meter).connect(context.destination)
-  requestSound()
+  // Browsers that allow autoplay start the clock at once. Hold it until Play.
+  context.suspend()
   await Promise.all(Object.values(repertoire).map(async track=>{
    const raw=atob(track.content)
    const bytes=new Uint8Array(raw.length)
@@ -119,15 +117,10 @@ async function bootMusic(){
  }catch(error){
   console.error(error)
   failed=true
+  wearing=false
   showPlayer()
  }
 }
-function firstGesture(event){
- if(!wanted||playing||event.target.closest?.('#music'))return
- if(event.type==='keydown'&&(event.repeat||event.ctrlKey||event.altKey||event.metaKey||event.key==='Escape'))return
- requestSound()
-}
-for(const type of ['pointerdown','pointerup','click','keydown'])document.addEventListener(type,firstGesture,true)
 $('music').onclick=()=>{
  if(failed){location.reload();return}
  if(playing){
@@ -140,6 +133,7 @@ $('music').onclick=()=>{
   wearing=true
   requestSound()
  }
+ syncEarbud()
  showPlayer()
 }
 

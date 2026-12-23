@@ -4,12 +4,19 @@ function localHour(){
  return now.getHours()+now.getMinutes()/60+now.getSeconds()/3600
 }
 let still=reduce.matches,visible=true,clock=localHour(),mode='local',t=0,previous=0
-let progress=1,angle=0,lastPaint=-10,lastHour=-1,dirty=true
+let progress=0,angle=0,lastPaint=-10,lastHour=-1,dirty=true
 const clamp=x=>Math.min(1,Math.max(0,x))
 const smooth=x=>clamp(x)**2*(3-2*clamp(x))
 const pos=(id,s)=>$(id).setAttribute('transform',s)
 const path=(id,d)=>$(id).setAttribute('d',d)
 const translate=(x,y)=>'translate('+x+' '+y+')'
+// The gesture only plays in view. Elsewhere, match the player at once, so the
+// passenger never returns to Home with the wrong earbud state.
+function syncEarbud(){
+ if(visible&&!document.body.classList.contains('inside'))return
+ progress=Number(wearing)
+ dirty=true
+}
 function rider(dt){
  // Raise empty hand, carry the earbud, release it, lower hand.
  // The same continuous path runs backwards when playback stops.

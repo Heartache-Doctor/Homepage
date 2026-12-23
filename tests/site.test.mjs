@@ -37,6 +37,15 @@ test('the profile and navigation are available before the optional greeting', ()
   assert.doesNotMatch(markup, /data-look=|data-motion=|id="slow"|id="again"/)
 })
 
+test('music and the earbud are off until the visitor presses Play', () => {
+  const music = read('src/scripts/music.js').toString()
+  assert.match(music, /playing=false,wearing=false/)
+  assert.match(music, /let wanted=false/)
+  assert.match(read('src/scripts/motion.js').toString(), /let progress=0,/)
+  assert.ok(html.includes('<span id="musicText">Play music</span>'))
+  assert.doesNotMatch(html, /Salamander|Alexander Holm|Click for sound/)
+})
+
 test('the preview and portable build include the same scene and navigation sources', () => {
   for (const name of ['coaches', 'river', 'navigation', 'greeting']) {
     assert.ok(html.includes(read('src/scripts/' + name + '.js').toString()))
