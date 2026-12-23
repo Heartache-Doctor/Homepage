@@ -8,7 +8,6 @@ a{text-underline-offset:.32em}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 nav{margin:0 var(--g);height:clamp(68px,6vw,92px);display:flex;gap:clamp(22px,3vw,62px);align-items:center;font-weight:550;font-size:clamp(16px,1.23vw,22px)}
 nav a{text-decoration:none;display:flex;align-items:center;min-height:44px}
-nav a:first-of-type,nav a:hover{text-decoration:underline}
 button:hover{color:white}
 button:disabled{opacity:.58;cursor:default}
 #music{margin-right:auto;color:var(--accent);display:flex;gap:10px;align-items:center}
@@ -43,7 +42,6 @@ h1{font-size:clamp(72px,7vw,140px);font-weight:460;letter-spacing:-.065em;line-h
 .bio p{font-size:clamp(18px,1.52vw,32px);line-height:1.38;max-width:30em;margin:1.12em auto 0;letter-spacing:-.023em;text-wrap:balance}
 .reading{padding:0 var(--g)}
 .reading section{display:grid;grid-template-columns:36% minmax(0,1fr);padding:10px 0 76px}
-.reading section+section{border-top:1px solid #ffedd53b;padding:54px 0 140px}
 h2{font-weight:500;font-size:clamp(34px,3.6vw,88px);letter-spacing:-.055em;line-height:1;color:var(--accent)}
 h3{font-size:clamp(23px,2vw,42px);font-weight:550;letter-spacing:-.036em;line-height:1.2;margin:.2em 0 .4em}
 .reading p{font-size:clamp(17px,1.32vw,26px);max-width:54ch;opacity:.86;letter-spacing:-.01em}

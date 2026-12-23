@@ -25,9 +25,73 @@ test('the profile and navigation are available before the optional greeting', ()
   assert.ok(markup.includes('aria-controls="subtitle"'))
   assert.ok(markup.includes('id="subtitle" role="status"'))
   assert.ok(/<h1>[^<]+<\/h1>\s*<p>[^<]+<\/p>/.test(markup))
-  for (const id of ['about', 'research', 'cv']) {
-    assert.ok(markup.includes('href="#' + id + '"'))
-    assert.ok(markup.includes('<section id="' + id + '"'))
+  for (const id of ['home', 'research', 'projects', 'contact']) {
+    assert.ok(markup.includes('href="#/' + id + '" data-route="' + id + '"'))
+    if (id !== 'home') assert.ok(markup.includes('<section id="' + id + '"'))
+  }
+  assert.ok(markup.includes('href="./CV.pdf" download="CV.pdf"'))
+  assert.ok(!markup.includes('<section id="cv"'))
+  assert.doesNotMatch(markup, /data-look=|data-motion=|id="slow"|id="again"/)
+})
+
+test('the preview and portable build include the same scene and navigation sources', () => {
+  for (const name of ['coaches', 'river', 'navigation', 'greeting']) {
+    assert.ok(html.includes(read('src/scripts/' + name + '.js').toString()))
+  }
+  assert.ok(html.includes(read('src/styles/navigation.css').toString()))
+  assert.doesNotMatch(html, /prototypes\/|output\/playwright\//)
+})
+
+test('the Home greeting keeps its introduction and all 16 original weather replies', () => {
+  // Pinned to the original root HTML before the navigation merge.
+  const replies = {
+    rain: ['Morning. The rain’s racing us.', 'Which raindrop will get there first?',
+      'The rain gives every light a tail.', 'Hear that rain against the glass?'],
+    snow: ['Morning. It’s snowing outside.', 'Look, the snow’s flying backwards.',
+      'The streetlights turn the snow gold.', 'Even the station’s quiet in the snow.'],
+    cloud: ['Morning. The sun’s still asleep.', 'That cloud’s been with us for miles.',
+      'Still a little light under those clouds.', 'The moon’s hiding tonight.'],
+    clear: ['Morning. We caught the first light.', 'The sun feels good in this seat.',
+      'There goes the sun, past the bridge.', 'Do you like the window seat at night, too?']
+  }
+  let click, caption
+  const button = {
+    setAttribute() {},
+    addEventListener(type, fn) { if (type === 'click') click = fn }
+  }
+  const subtitle = {
+    style: {}, classList: { add() {} },
+    replaceChildren(line) { caption = line.textContent }
+  }
+  const elements = {
+    hello: button, subtitle, pane: { style: { setProperty() {} } },
+    art: { clientWidth: 1440, clientHeight: 370 }
+  }
+  const context = {
+    clock: 12, weather: 'clear',
+    $: id => elements[id],
+    document: {
+      querySelector: () => ({ textContent: 'Jin Song' }),
+      createElement: () => ({}), addEventListener() {}
+    },
+    window: { addEventListener() {} },
+    ResizeObserver: class { observe() {} },
+    performance, setTimeout() {}, clearTimeout() {}
+  }
+  new Script(read('src/scripts/greeting.js').toString()).runInNewContext(context)
+  function exchange(expected) {
+    click()
+    assert.equal(caption, 'Hey, I’m Jin Song.')
+    click()
+    assert.equal(caption, expected)
+  }
+  exchange('I study how people interact with AI.')
+  for (const [weather, lines] of Object.entries(replies)) {
+    context.weather = weather
+    for (const [i, hour] of [7, 13, 18, 22].entries()) {
+      context.clock = hour
+      exchange(lines[i])
+    }
   }
 })
 

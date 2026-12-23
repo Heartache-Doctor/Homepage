@@ -18,17 +18,28 @@
           </svg>
           <span><span id="song"></span><span id="musicText">Click for sound</span></span>
         </button>
-        <a href="#about">About</a>
-        <a href="#research">Research</a>
-        <a href="#cv">CV</a>
+        <a href="#/home" data-route="home">Home</a>
+        <a href="#/research" data-route="research">Research</a>
+        <a href="#/projects" data-route="projects">Projects</a>
+        <a href="./CV.pdf" download="CV.pdf">CV</a>
+        <a href="#/contact" data-route="contact">Contact Me</a>
       </nav>
 
       <div class="carriage">
-        <div id="art" role="img" aria-label="A long-haired man with glasses in a warm train carriage looking across a river at the city."></div>
-        <div id="pane">
-          <button id="hello" type="button" aria-label="Say hello" aria-controls="subtitle"></button>
-          <div id="subtitle" role="status" aria-atomic="true"></div>
+        <div id="plate" aria-hidden="true">
+          <svg id="world" viewBox="0 0 1440 370" preserveAspectRatio="xMidYMid slice"></svg>
+          <canvas id="current"></canvas>
         </div>
+        <div id="convoy">
+          <svg id="coaches" aria-hidden="true"></svg>
+          <svg id="front" aria-hidden="true"></svg>
+          <div id="art" role="img" aria-label="A long-haired man with glasses in a warm train carriage looking across a river at the city."></div>
+          <div id="pane">
+            <button id="hello" type="button" aria-label="Say hello" aria-controls="subtitle"></button>
+            <div id="subtitle" role="status" aria-atomic="true"></div>
+          </div>
+        </div>
+        <canvas id="air" aria-hidden="true"></canvas>
       </div>
 
       <div class="settings" role="group" aria-label="Train scene controls">
@@ -68,7 +79,7 @@
       </div>
     </section>
 
-    <div class="reading">
+    <div class="reading" id="pages" hidden>
       <section id="research">
         <h2>Research</h2>
         <div>
@@ -82,12 +93,26 @@
           </article>
         </div>
       </section>
-      <section id="cv">
-        <h2>CV</h2>
+      <section id="projects" hidden>
+        <h2>Projects</h2>
         <div>
-          <h3>Education &amp; experience</h3>
-          <p>Education, experience and a downloadable CV will be added here.</p>
-          <a href="#about">Back to top</a>
+          <p>Experiments in interaction design, illustration and sound.</p>
+          <h3 class="topic">Selected projects</h3>
+          <article>
+            <h3>Night Train</h3>
+            <p>An illustrated personal website where the sky changes with local time and a passenger nods along to the piano.</p>
+          </article>
+        </div>
+      </section>
+      <section id="contact" hidden>
+        <h2>Contact Me</h2>
+        <div>
+          <p>Get in touch with Jin Song.</p>
+          <h3 class="topic">Contact</h3>
+          <article>
+            <h3>Email</h3>
+            <p>Contact details are omitted from this preview.</p>
+          </article>
         </div>
       </section>
     </div>

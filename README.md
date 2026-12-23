@@ -1,10 +1,22 @@
-# Night Train · Personal website
+# Night Train · Jin Song
 
-This is the English-only C14 homepage. It is a single page with About, Research and CV sections. The animated portrait is an optional greeting. Visitors can read the full profile and follow every navigation link without interacting with it.
+The site has four English-language views. Home, Research, Projects and Contact Me share one illustrated scene and music player. Each view has its own URL. The portrait greeting is optional.
 
 **Open [index.html](index.html) directly in a modern browser.** It contains the artwork, piano loops, beat maps, font, styles and scripts. It works offline, including when copied to another folder on its own. The two credit links in the footer open external websites.
 
-**Before publishing**, review the biography, research descriptions and CV placeholder in [src/index.html](src/index.html). No résumé PDF is included. The portrait reads Jin Song’s name from `.bio h1`. Its second line is separate copy in [greeting.js](src/scripts/greeting.js).
+**Before publishing**, review the draft research, project and contact text in [src/index.html](src/index.html). The CV link downloads `CV.pdf` directly. No PDF is included yet. Place the approved file next to the root `index.html` when available. It stays separate from the portable HTML.
+
+## Navigation
+
+| Destination | URL suffix | Behavior |
+| --- | --- | --- |
+| Home | `#/home` or no fragment | The train returns from the left and stops at the original portrait. |
+| Research | `#/research` | Research questions |
+| Projects | `#/projects` | Selected projects |
+| Contact Me | `#/contact` | Contact details |
+| CV | `./CV.pdf` | Download without changing the current view |
+
+On leaving Home, the train takes 1.5 seconds to depart. The page then scrolls past the navigation and the first third of the city illustration. Scroll up to reach the navigation again. Switching between inner views lights the bridge in the direction of travel. Browser back and forward preserve the active scene and player.
 
 ## Edit and preview
 
@@ -19,7 +31,7 @@ npm run build
 npm test
 ```
 
-The build overwrites the root `index.html` (about 22.4 MiB). Keep edits in the source files. Opening `src/index.html` directly will show an unstyled template. The preview server leaves the portable file unchanged until you build it.
+The build overwrites the root `index.html` (about 22.4 MiB). Keep edits in the source files. Opening `src/index.html` directly will show an unstyled template. The preview server leaves the portable file unchanged until you build it. The build and tests work without local design studies or browser screenshots. Git ignores those folders (`prototypes/` and `output/`).
 
 On Windows, use `npm.cmd` in place of `npm` if PowerShell blocks the npm script. The equivalent commands are `node tools/preview.mjs`, `node tools/build.mjs` and `node --test tests/site.test.mjs`. To change the preview port in PowerShell, set `$env:PORT = 4174` before starting the server.
 
@@ -27,19 +39,23 @@ On Windows, use `npm.cmd` in place of `npm` if PowerShell blocks the npm script.
 
 | File | Responsibility |
 | --- | --- |
-| [src/index.html](src/index.html) | Page title, navigation, player, scene controls, profile, research, CV and credits |
+| [src/index.html](src/index.html) | Page title, navigation, player, controls, profile, inner views, CV link and credits |
 | [src/styles/layout.css](src/styles/layout.css) | Colors, type, responsive layout, scrolling scenery, weather states and controls |
 | [src/styles/greeting.css](src/styles/greeting.css) | Portrait hit area, keyboard focus and captions |
+| [src/styles/navigation.css](src/styles/navigation.css) | Navigation, panel layout, train layers and responsive scene crop |
 | [src/scripts/portrait.js](src/scripts/portrait.js) | SVG layers for the passenger, eyes, hand, earbud and cord |
 | [src/scripts/carriage.js](src/scripts/carriage.js) | Train, windows, city, river, bridge and grain |
 | [src/scripts/music.js](src/scripts/music.js) | Web Audio playback, autoplay fallback, track selection and beat lookup |
 | [src/scripts/weather.js](src/scripts/weather.js) | Random weather, palettes, clouds, rain and snow |
 | [src/scripts/greeting.js](src/scripts/greeting.js) | English dialogue, timing, dismissal, gaze and nod |
 | [src/scripts/motion.js](src/scripts/motion.js) | Local clock, sky, animation loop, earphone gesture and startup |
+| [src/scripts/coaches.js](src/scripts/coaches.js) | Additional carriages and the arriving cab, reusing Home’s window artwork |
+| [src/scripts/river.js](src/scripts/river.js) | Skyline, bridge, reflections and precipitation outside the train |
+| [src/scripts/navigation.js](src/scripts/navigation.js) | Routes, history, entry and departure, bridge lights and reading position |
 | [tools/render.mjs](tools/render.mjs) | Script order, asset paths and inlining for both preview and build |
 | [tests/site.test.mjs](tests/site.test.mjs) | Build freshness, script syntax, embedded assets, language, navigation and audio timing |
 
-The six browser scripts share one classic script scope in the order listed above. Keep the `<!-- STYLES -->` and `<!-- SCRIPTS -->` insertion points in the template. The portrait overlay and weather canvas follow the same 1440 × 370 SVG crop. Check both if changing the scene dimensions.
+The browser scripts share one classic script scope. [tools/render.mjs](tools/render.mjs) defines the load order. Keep the `<!-- STYLES -->` and `<!-- SCRIPTS -->` insertion points in the template. The portrait overlay and weather canvas follow the same 1440 × 370 SVG crop. Check both if changing the scene dimensions.
 
 ## Interaction checks
 
@@ -57,13 +73,3 @@ After changing the layout, check a narrow phone and a desktop viewport. Verify t
 - [assets/audio](assets/audio) contains the approved solo piano loops. `It-Must-Be-Love.wav` plays from 06:00 to just before 18:00. `Soiree.wav` plays overnight. The loops use rendered piano samples. Each array in [beats.json](assets/audio/beats.json) contains 96 beat positions in seconds and the loop endpoint. Keep each WAV paired with its timing data so the head movement stays in sync.
 - The arrangements use [Salamander Grand Piano](https://github.com/Tonejs/audio/tree/master/salamander) samples by Alexander Holm under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The samples were transposed, filtered, sequenced and mixed. Keep the credits in the footer. Check permissions for the underlying compositions separately before public distribution.
 - [Instrument Sans](assets/fonts/instrument-sans/) is a local variable Latin font from `@fontsource-variable/instrument-sans` 5.3.1. The [SIL Open Font License](assets/fonts/instrument-sans/OFL.txt) is included in the portable page.
-
-## Next session · Multiple pages
-
-Start from the editable source and keep the root HTML as a visual reference. The current navigation uses `#about`, `#research` and `#cv`. The preview server handles only `/` and `/index.html`.
-
-1. Decide which sections need their own pages. Update the build outputs and preview routes together. Replace the fixed `nav a:first-of-type` underline with an active link based on `aria-current="page"`.
-2. Decide whether music should continue across navigation. Full page loads reset the audio context, scene clock mode and random weather. Continuous playback requires keeping the player mounted during navigation.
-3. Keep the train scripts on pages that render the matching scene elements. Share typography and navigation without duplicating the embedded audio and artwork on every page.
-4. Update the single-page anchor tests when routes change. Preserve English-only copy and keep essential information visible without using the greeting.
-

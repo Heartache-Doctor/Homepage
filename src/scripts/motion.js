@@ -109,11 +109,12 @@ setInterval(syncTime,1000)
 document.addEventListener('visibilitychange',syncTime)
 window.addEventListener('pageshow',syncTime)
 reduce.onchange=()=>{still=reduce.matches;controls()}
+// The river stays on screen after the passenger's carriage moves out of view.
 new IntersectionObserver(([e])=>{
  visible=e.isIntersecting
  $('art').classList.toggle('away',!visible)
  dirty=true
-}).observe($('art'))
+}).observe(document.querySelector('.carriage'))
 function frame(ms){
  requestAnimationFrame(frame)
  if(!visible||document.hidden)return
