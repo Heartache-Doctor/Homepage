@@ -4,7 +4,7 @@ const greeting=(()=>{
  const scene=$('art'),pane=$('pane'),button=$('hello'),text=$('subtitle')
  const name=document.querySelector('.bio h1').textContent.trim()
  const hello='Hey, I’m '+name+'.'
- const intro='I study how people interact with AI.'
+ const intro='I study how AI behaves.'
  // The time bands are morning, daytime, evening, then night.
  const remarks={
    rain:[

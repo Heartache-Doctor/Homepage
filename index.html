@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jin Song · AI and Human Interaction</title>
+  <title>Jin Song</title>
   <style>
 /*
 Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans) InstrumentSans-Italic[wdth,wght].ttf: Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
@@ -112,13 +112,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 *{box-sizing:border-box}
 :root{--paper:#101a2c;--g:8.3vw;--accent:#ffbc8d}
-body,h1,h2,h3,p{margin:0}
+body,h1,h2,h3,h4,p{margin:0}
 body{font:400 18px/1.5 "Instrument Sans",Arial,sans-serif;background:var(--paper);color:#ffedd5}
 button,a,input{color:inherit;font:inherit;touch-action:manipulation;cursor:pointer}
 button{border:none;background:none;padding:0;min-height:44px}
 a{text-underline-offset:.32em}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-nav{margin:0 var(--g);height:clamp(68px,6vw,92px);display:flex;gap:clamp(22px,3vw,62px);align-items:center;font-weight:550;font-size:clamp(16px,1.23vw,22px)}
+:root{--bar:clamp(68px,6vw,92px)}
+html{scroll-padding-top:calc(var(--bar) + 16px)}
+nav{padding:0 var(--g);height:var(--bar);display:flex;gap:clamp(22px,3vw,62px);align-items:center;font-weight:550;font-size:clamp(16px,1.23vw,22px)}
 nav a{text-decoration:none;display:flex;align-items:center;min-height:44px}
 button:hover{color:white}
 button:disabled{opacity:.58;cursor:default}
@@ -127,7 +129,8 @@ button:disabled{opacity:.58;cursor:default}
 #music{line-height:1.18;text-align:left}
 #musicText{display:block;color:#e2d6c9;font-size:.78em;font-weight:450;margin-top:3px}
 #song{font-size:1em;white-space:nowrap}
-footer{font-size:13px;color:#bdc3d1;margin:0 var(--g) 40px;line-height:1.7}
+footer{font-size:clamp(15px,1.06vw,21px);color:#ddd0c0;margin:0 var(--g) 28px;display:flex;flex-wrap:wrap;column-gap:1.8em}
+footer a{display:flex;align-items:center;min-height:44px}
 #music[aria-pressed=true] .play,#music[aria-pressed=false] .pause{display:none}
 #art{position:relative;height:clamp(280px,25.695vw,550px);overflow:hidden;pointer-events:none}
 #art svg{display:block;width:100%;height:100%}
@@ -151,14 +154,26 @@ footer{font-size:13px;color:#bdc3d1;margin:0 var(--g) 40px;line-height:1.7}
 #hour::-moz-range-thumb{background:#ffedd1;border:none}
 .bio{text-align:center;padding:clamp(16px,1.7vw,42px) var(--g) clamp(58px,6vw,120px)}
 h1{font-size:clamp(72px,7vw,140px);font-weight:460;letter-spacing:-.065em;line-height:1;color:#ffe8cb}
-.bio p{font-size:clamp(18px,1.52vw,32px);line-height:1.38;max-width:30em;margin:1.12em auto 0;letter-spacing:-.023em;text-wrap:balance}
+.bio p{font-size:clamp(17px,1.36vw,27px);line-height:1.55;max-width:37em;margin:1em auto 0;text-align:left;letter-spacing:-.01em;text-wrap:pretty}
+.bio h1+p{margin-top:1.7em}
 .reading{padding:0 var(--g)}
-.reading section{display:grid;grid-template-columns:36% minmax(0,1fr);padding:10px 0 76px}
+.row{display:grid;grid-template-columns:36% minmax(0,1fr)}
+.row+.row{margin-top:clamp(64px,6.4vw,128px)}
+h2+.row,h2+p+.row{margin-top:clamp(36px,3.6vw,72px)}
+h2+p{margin-top:clamp(18px,1.6vw,32px)}
 h2{font-weight:500;font-size:clamp(34px,3.6vw,88px);letter-spacing:-.055em;line-height:1;color:var(--accent)}
 h3{font-size:clamp(23px,2vw,42px);font-weight:550;letter-spacing:-.036em;line-height:1.2;margin:.2em 0 .4em}
-.reading p{font-size:clamp(17px,1.32vw,26px);max-width:54ch;opacity:.86;letter-spacing:-.01em}
-.reading a{display:inline-block;margin-top:24px}
-article+article{margin-top:46px}
+.row>h3{font-size:clamp(20px,1.6vw,32px);font-weight:500;color:var(--accent);margin:0;padding-right:1em}
+.row h3{margin-top:0;overflow-wrap:anywhere}
+h4{font-size:clamp(19px,1.5vw,30px);font-weight:550;letter-spacing:-.022em;line-height:1.3;margin:0 0 .35em;max-width:36em;text-wrap:pretty}
+.reading p{font-size:clamp(17px,1.32vw,26px);max-width:54ch;color:#ddd0c0;letter-spacing:-.01em;text-wrap:pretty}
+.row p+p{margin-top:.75em}
+.row .meta{font-size:clamp(15px,1.06vw,21px);line-height:1.55;color:#bdc3d1;max-width:62ch;letter-spacing:0}
+.meta strong{font-weight:600;color:#ffe8cb}
+.row .links{display:flex;flex-wrap:wrap;gap:4px 1.4em}
+:is(.reading,.bio,footer) a{text-decoration-thickness:1px;text-decoration-color:#ffbc8d80;transition:color .15s,text-decoration-color .15s}
+:is(.reading,.bio,footer) a:hover{color:var(--accent);text-decoration-color:currentColor}
+article+article{margin-top:clamp(40px,3.4vw,68px)}
 @media(max-width:760px){
 :root{--g:6vw}
 nav{gap:4vw;font-size:15px;font-weight:500}
@@ -169,8 +184,8 @@ nav{gap:4vw;font-size:15px;font-weight:500}
 #hour{width:27vw}
 .bio{padding:18px var(--g) 50px}
 h1{font-size:clamp(50px,16vw,84px)}
-.bio p{font-size:clamp(17px,4.5vw,21px);max-width:23em}
-.reading section{display:block;padding-bottom:50px}
+.row{display:block}
+.row>h3{margin-bottom:22px}
 h2{margin-bottom:28px}
 article+article{margin-top:34px}
 }
@@ -250,7 +265,7 @@ body{overflow-anchor:none}
 body:is(.inside,.returning){min-height:calc(100vh + var(--drop,0px));min-height:calc(100dvh + var(--drop,0px));display:flex;flex-direction:column}
 :is(.inside,.returning) footer{margin-top:auto}
 #about{display:contents}
-nav{position:relative;gap:clamp(19px,2.75vw,54px)}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);gap:clamp(19px,2.75vw,54px)}
 nav a{white-space:nowrap}
 nav a:hover{color:var(--accent)}
 #activeLine{position:absolute;top:calc(50% + .88em);left:0;height:1.5px;background:var(--accent);pointer-events:none}
@@ -262,6 +277,9 @@ nav a:hover{color:var(--accent)}
 #front{display:none;position:absolute;left:calc(100% - .5px);height:100%;top:0}
 .returning #front{display:block}
 .returning .bio{position:absolute;inset-inline:0}
+/* Home and the inner views differ in height, so fade the footer in once settled. */
+footer{transition:opacity .2s}
+.returning footer{opacity:0}
 #plate,#plate svg,#current,#air{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #plate:after,.travelling .carriage:after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.32;mix-blend-mode:soft-light;pointer-events:none}
 .travelling #plate:after,.travelling #art:after{display:none}
@@ -290,7 +308,7 @@ body:not([data-sky="clear"]) #world .clear{display:none}
 }
 @media(max-width:760px){
   :root{--height:min(77vw,360px)}
-  nav{font-size:clamp(12px,3.5vw,16px);justify-content:space-between;gap:0;margin:0 4vw}
+  nav{font-size:clamp(12px,3.5vw,16px);justify-content:space-between;gap:0;padding:0 4vw}
   nav #music{margin-right:0}
   #music svg{width:18px}
 }
@@ -313,7 +331,6 @@ body:not([data-sky="clear"]) #world .clear{display:none}
         <a href="#/research" data-route="research">Research</a>
         <a href="#/projects" data-route="projects">Projects</a>
         <a href="./CV.pdf" download="CV.pdf">CV</a>
-        <a href="#/contact" data-route="contact">Contact Me</a>
       </nav>
 
       <div class="carriage">
@@ -366,52 +383,87 @@ body:not([data-sky="clear"]) #world .clear{display:none}
 
       <div class="bio">
         <h1>Jin Song</h1>
-        <p>I’m an AI student interested in how people interact with AI and how language models express personality.</p>
+        <p>I’m a master’s student at Carnegie Mellon University, currently working with <a href="https://edahanoam.github.io/" target="_blank" rel="noopener">Noam Dahan</a> and <a href="https://www.daphnei.com/" target="_blank" rel="noopener">Daphne Ippolito</a> at the Language Technologies Institute (LTI).</p>
+        <p>I got into AI research in 2023 through security, and worked on several papers with <a href="https://yyyaoyuan.github.io/" target="_blank" rel="noopener">Yuan Yao</a>. Testing our methods on all kinds of models sparked my interest in multimodal AI, so I joined <a href="https://thudzj.github.io/" target="_blank" rel="noopener">Zhijie Deng</a>’s lab at Shanghai Jiao Tong University to work on vision-language-action models.</p>
+        <p>I’m currently interested in how AI behaves, and what that can tell us about ourselves. AI relies heavily on language, so studying where it differs from humans is a way to explore how much of human intelligence is captured by language.</p>
       </div>
     </section>
 
     <div class="reading" id="pages" hidden>
       <section id="research">
         <h2>Research</h2>
-        <div>
-          <article>
-            <h3>Personality in language models</h3>
-            <p>How consistent are a model’s responses when the same question is asked in different situations?</p>
-          </article>
-          <article>
-            <h3>How models interpret situations</h3>
-            <p>When people and language models read the same scene, which details shape their impressions?</p>
-          </article>
+        <p>You can find my papers on <a href="https://scholar.google.com/citations?hl=en&amp;user=njiUc7gAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
+        <div class="row">
+          <h3>Ongoing Research</h3>
+          <div>
+            <article>
+              <h4>Can we predict a model’s behavior from similar scenarios?</h4>
+              <p class="meta">With <a href="https://edahanoam.github.io/" target="_blank" rel="noopener">Noam Dahan</a> and <a href="https://www.daphnei.com/" target="_blank" rel="noopener">Daphne Ippolito</a></p>
+              <p>People don’t always act the same way, but they do behave alike in situations that feel similar to them. I’m testing whether this is true of language models. If it is, we could predict what a model will do in a new situation from what it did in similar ones.</p>
+            </article>
+          </div>
+        </div>
+        <div class="row">
+          <h3>Publications</h3>
+          <div>
+            <article>
+              <h4>Semi-Supervised Noise Adaptation: Transferring Knowledge from Noise Domain</h4>
+              <p class="meta">Yuan Yao, <strong>Jin Song</strong>, Huixia Li, Tongtong Yuan, Jiaqi Wu, Yu Zhang<br>ICML 2026</p>
+              <p>When labeled data is scarce, a model usually borrows knowledge from another dataset. A recent study found that this dataset doesn’t even have to be real: random noise can help too. We define this as a new problem, analyze in theory how noise affects learning, and propose a framework that uses it to improve performance.</p>
+              <p class="links"><a href="https://icml.cc/virtual/2026/poster/62189" target="_blank" rel="noopener" aria-label="Paper: Semi-Supervised Noise Adaptation">Paper</a>
+                <a href="https://arxiv.org/abs/2606.00558" target="_blank" rel="noopener" aria-label="arXiv: Semi-Supervised Noise Adaptation">arXiv</a>
+                <a href="https://github.com/AIResearch-Group/SSNA" target="_blank" rel="noopener" aria-label="Code: Semi-Supervised Noise Adaptation">Code</a></p>
+            </article>
+            <article>
+              <h4>Mantis: A Versatile Vision-Language-Action Model with Disentangled Visual Foresight</h4>
+              <p class="meta">Yi Yang, Xueqi Li, Yiyang Chen, <strong>Jin Song</strong>, Yihan Wang, Zipeng Xiao, Jiadi Su, You Qiaoben, Pengfei Liu, Zhijie Deng<br>CVPR 2026</p>
+              <p>Robots can learn to act better by predicting what they will see next. But when one model has to both predict and act, it has less capacity left to understand instructions. Mantis gives the prediction to a separate module. In real-world tests it outperformed π0.5, a leading open-source model, especially at instructions it had not seen before.</p>
+              <p class="links"><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Yang_Mantis_A_Versatile_Vision-Language-Action_Model_with_Disentangled_Visual_Foresight_CVPR_2026_paper.html" target="_blank" rel="noopener" aria-label="Paper: Mantis">Paper</a>
+                <a href="https://github.com/SJTU-DENG-Lab/Mantis" target="_blank" rel="noopener" aria-label="Code: Mantis">Code</a></p>
+            </article>
+            <article>
+              <h4>FedRE: A Representation Entanglement Framework for Model-Heterogeneous Federated Learning</h4>
+              <p class="meta">Yuan Yao, Lixu Wang, Jiaqi Wu, <strong>Jin Song</strong>, Simin Chen, Zehua Wang, Zijian Tian, Wei Chen, Huixia Li, Xiaoxiao Li<br>CVPR 2026</p>
+              <p>Federated learning trains a shared model while each participant’s data stays private, but most methods assume everyone uses the same architecture. FedRE removes that assumption. Each participant blends what its model has learned into a single representation, which lowers both privacy risk and communication cost.</p>
+              <p class="links"><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Yao_FedRE_A_Representation_Entanglement_Framework_for_Model-Heterogeneous_Federated_Learning_CVPR_2026_paper.html" target="_blank" rel="noopener" aria-label="Paper: FedRE">Paper</a>
+                <a href="https://github.com/AIResearch-Group/FedRE" target="_blank" rel="noopener" aria-label="Code: FedRE">Code</a></p>
+            </article>
+            <article>
+              <h4>Hashed Watermark as a Filter: A Unified Defense Against Forging and Overwriting Attacks in Neural Network Watermarking</h4>
+              <p class="meta">Yuan Yao, <strong>Jin Song</strong>, Jian Jin<br>AAAI 2026</p>
+              <p>A watermark hidden in a neural network’s weights can show who owns it, but attackers may forge a watermark or overwrite the original with their own. To defend against both, we use a hash function to turn a secret key into a watermark, then use that watermark to choose which weights will carry it.</p>
+              <p class="links"><a href="https://doi.org/10.1609/aaai.v40i42.40915" target="_blank" rel="noopener" aria-label="Paper: Hashed Watermark as a Filter">Paper</a>
+                <a href="https://arxiv.org/abs/2507.11137" target="_blank" rel="noopener" aria-label="arXiv: Hashed Watermark as a Filter">arXiv</a>
+                <a href="https://github.com/AIResearch-Group/NeuralMark" target="_blank" rel="noopener" aria-label="Code: Hashed Watermark as a Filter">Code</a></p>
+            </article>
+          </div>
         </div>
       </section>
       <section id="projects" hidden>
         <h2>Projects</h2>
-        <div>
-          <p>Experiments in interaction design, illustration and sound.</p>
-          <h3 class="topic">Selected projects</h3>
-          <article>
-            <h3>Night Train</h3>
-            <p>An illustrated personal website where the sky changes with local time and a passenger nods along to the piano.</p>
-          </article>
+        <div class="row">
+          <h3>Startup</h3>
+          <div>
+            <article>
+              <h4>InterFlow AI</h4>
+              <p class="meta">Founder, advised by <a href="https://www.normsadeh.org/" target="_blank" rel="noopener">Norman Sadeh</a></p>
+              <p>AI agents can reply so quickly that they break your focus. We’re designing a scheduler that predicts how long each agent will take and how long you’ll need to review its answer, then plans your work around both. We’re starting with due diligence at venture capital and consulting firms, where one person may have several AI agents researching companies at the same time.</p>
+            </article>
+          </div>
         </div>
-      </section>
-      <section id="contact" hidden>
-        <h2>Contact Me</h2>
-        <div>
-          <p>Get in touch with Jin Song.</p>
-          <h3 class="topic">Contact</h3>
-          <article>
-            <h3>Email</h3>
-            <p>Contact details are omitted from this preview.</p>
-          </article>
+        <div class="row">
+          <h3>Projects</h3>
+          <div>
+          </div>
         </div>
       </section>
     </div>
   </main>
   <footer>
-    Solo piano studies · It Must Be Love (Baden Powell &amp; Vinícius de Moraes) · Soirée (Earl Zindars)<br>
-    Piano samples from <a href="https://github.com/Tonejs/audio/tree/master/salamander">Salamander Grand Piano</a> by Alexander Holm,
-    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Samples transposed, sequenced and mixed for this demo.
+    <a href="mailto:jinsong@andrew.cmu.edu">jinsong@andrew.cmu.edu</a>
+    <a href="https://scholar.google.com/citations?hl=en&amp;user=njiUc7gAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+    <a href="https://github.com/Heartache-Doctor" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/jin-song-ai" target="_blank" rel="noopener">LinkedIn</a>
   </footer>
   <script>
 // Shared paint layer for the right hand, with the earphone between the fingertips.
@@ -744,12 +796,14 @@ weatherButtons.forEach(btn=>btn.onclick=()=>{
 // Overlapping distant cloud banks in the same moving world as the skyline.
 $('banks').innerHTML=rep(3,layer=>{
  const y0=[101,82,56][layer],vals=Array.from({length:50},(_,i)=>y0+Math.sin(i*.78+layer)*10+rnd()*15)
- let path='M0 0V'+vals[0]
+ // Start well above the frame. The river view hangs these banks 36 units lower,
+ // which would otherwise expose their flat top edge as a line across the sky.
+ let path='M0 -60V'+vals[0]
  for(let j=0;j<50;j++){
   const x=j*48,h=vals[j],next=vals[(j+1)%50]
   path+='C'+[x+9,h+4,x+28,next+4,x+48,next].join(' ')
  }
- return '<path d="'+path+'V0Z" fill="'+['#475570','#363d59','#222c43'][layer]+'" opacity="'+[.31,.38,.5][layer]+'"/>'
+ return '<path d="'+path+'V-60Z" fill="'+['#475570','#363d59','#222c43'][layer]+'" opacity="'+[.31,.38,.5][layer]+'"/>'
 })+rep(48,i=>'<path d="M'+i*50+' '+(66+rnd()*51)+' q16 -3 36 -2l42 3z" fill="#ffcd9e" opacity=".17"/>')
 const fx=$('weatherFx'), ctx=fx.getContext('2d')
 const clips=new Path2D()
@@ -850,7 +904,7 @@ const greeting=(()=>{
  const scene=$('art'),pane=$('pane'),button=$('hello'),text=$('subtitle')
  const name=document.querySelector('.bio h1').textContent.trim()
  const hello='Hey, I’m '+name+'.'
- const intro='I study how people interact with AI.'
+ const intro='I study how AI behaves.'
  // The time bands are morning, daytime, evening, then night.
  const remarks={
    rain:[
@@ -1475,11 +1529,11 @@ function setupNavigation(){
       panel.inert=panel.hidden
     }
   }
-  // Keep the same skyline crop on short pages and tall displays. Measure from
-  // the illustration's actual top, including the navigation above it.
+  // Keep the same skyline crop on short pages and tall displays. The pinned
+  // navigation covers the top of the viewport, so the crop starts below it.
   function readingPosition(){
     const rect=banner.getBoundingClientRect()
-    const y=Math.ceil(scrollY+rect.top+rect.height/3)
+    const y=Math.ceil(scrollY+rect.top-nav.offsetHeight+rect.height/3)
     root.style.setProperty('--drop',y+'px')
     return y
   }
@@ -1502,7 +1556,7 @@ function setupNavigation(){
     if(['PageDown','PageUp','Home','End','ArrowUp','ArrowDown',' '].includes(e.key))cancelAnimationFrame(scrollFrame)
   })
   function depart(){
-    window.scrollTo(0,0)
+    scrollToView(0)
     convoy.inert=true
     root.classList.add('travelling')
     const travel=banner.getBoundingClientRect().right-$('coaches').getBoundingClientRect().left+4

@@ -24,13 +24,16 @@ test('the profile and navigation are available before the optional greeting', ()
   assert.ok(!/\p{Script=Han}|navigator\.languages?|:lang\(zh/i.test(html))
   assert.ok(markup.includes('aria-controls="subtitle"'))
   assert.ok(markup.includes('id="subtitle" role="status"'))
-  assert.ok(/<h1>[^<]+<\/h1>\s*<p>[^<]+<\/p>/.test(markup))
-  for (const id of ['home', 'research', 'projects', 'contact']) {
+  assert.ok(/<h1>[^<]+<\/h1>\s*<p>[^<]+/.test(markup))
+  for (const id of ['home', 'research', 'projects']) {
     assert.ok(markup.includes('href="#/' + id + '" data-route="' + id + '"'))
     if (id !== 'home') assert.ok(markup.includes('<section id="' + id + '"'))
   }
+  assert.match(markup, /<footer>[\s\S]*mailto:[\s\S]*<\/footer>/)
   assert.ok(markup.includes('href="./CV.pdf" download="CV.pdf"'))
+  assert.equal(read('CV.pdf').toString('latin1', 0, 5), '%PDF-')
   assert.ok(!markup.includes('<section id="cv"'))
+  assert.doesNotMatch(markup, /(?:href|src)="\/(?!\/)/, 'Keep site paths relative.')
   assert.doesNotMatch(markup, /data-look=|data-motion=|id="slow"|id="again"/)
 })
 
@@ -85,7 +88,7 @@ test('the Home greeting keeps its introduction and all 16 original weather repli
     click()
     assert.equal(caption, expected)
   }
-  exchange('I study how people interact with AI.')
+  exchange('I study how AI behaves.')
   for (const [weather, lines] of Object.entries(replies)) {
     context.weather = weather
     for (const [i, hour] of [7, 13, 18, 22].entries()) {

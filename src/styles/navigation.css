@@ -4,7 +4,7 @@ body{overflow-anchor:none}
 body:is(.inside,.returning){min-height:calc(100vh + var(--drop,0px));min-height:calc(100dvh + var(--drop,0px));display:flex;flex-direction:column}
 :is(.inside,.returning) footer{margin-top:auto}
 #about{display:contents}
-nav{position:relative;gap:clamp(19px,2.75vw,54px)}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);gap:clamp(19px,2.75vw,54px)}
 nav a{white-space:nowrap}
 nav a:hover{color:var(--accent)}
 #activeLine{position:absolute;top:calc(50% + .88em);left:0;height:1.5px;background:var(--accent);pointer-events:none}
@@ -16,6 +16,9 @@ nav a:hover{color:var(--accent)}
 #front{display:none;position:absolute;left:calc(100% - .5px);height:100%;top:0}
 .returning #front{display:block}
 .returning .bio{position:absolute;inset-inline:0}
+/* Home and the inner views differ in height, so fade the footer in once settled. */
+footer{transition:opacity .2s}
+.returning footer{opacity:0}
 #plate,#plate svg,#current,#air{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #plate:after,.travelling .carriage:after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.32;mix-blend-mode:soft-light;pointer-events:none}
 .travelling #plate:after,.travelling #art:after{display:none}
@@ -44,7 +47,7 @@ body:not([data-sky="clear"]) #world .clear{display:none}
 }
 @media(max-width:760px){
   :root{--height:min(77vw,360px)}
-  nav{font-size:clamp(12px,3.5vw,16px);justify-content:space-between;gap:0;margin:0 4vw}
+  nav{font-size:clamp(12px,3.5vw,16px);justify-content:space-between;gap:0;padding:0 4vw}
   nav #music{margin-right:0}
   #music svg{width:18px}
 }

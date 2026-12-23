@@ -33,12 +33,14 @@ weatherButtons.forEach(btn=>btn.onclick=()=>{
 // Overlapping distant cloud banks in the same moving world as the skyline.
 $('banks').innerHTML=rep(3,layer=>{
  const y0=[101,82,56][layer],vals=Array.from({length:50},(_,i)=>y0+Math.sin(i*.78+layer)*10+rnd()*15)
- let path='M0 0V'+vals[0]
+ // Start well above the frame. The river view hangs these banks 36 units lower,
+ // which would otherwise expose their flat top edge as a line across the sky.
+ let path='M0 -60V'+vals[0]
  for(let j=0;j<50;j++){
   const x=j*48,h=vals[j],next=vals[(j+1)%50]
   path+='C'+[x+9,h+4,x+28,next+4,x+48,next].join(' ')
  }
- return '<path d="'+path+'V0Z" fill="'+['#475570','#363d59','#222c43'][layer]+'" opacity="'+[.31,.38,.5][layer]+'"/>'
+ return '<path d="'+path+'V-60Z" fill="'+['#475570','#363d59','#222c43'][layer]+'" opacity="'+[.31,.38,.5][layer]+'"/>'
 })+rep(48,i=>'<path d="M'+i*50+' '+(66+rnd()*51)+' q16 -3 36 -2l42 3z" fill="#ffcd9e" opacity=".17"/>')
 const fx=$('weatherFx'), ctx=fx.getContext('2d')
 const clips=new Path2D()

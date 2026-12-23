@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jin Song · AI and Human Interaction</title>
+  <title>Jin Song</title>
   <!-- STYLES -->
 </head>
 <body>
@@ -22,7 +22,6 @@
         <a href="#/research" data-route="research">Research</a>
         <a href="#/projects" data-route="projects">Projects</a>
         <a href="./CV.pdf" download="CV.pdf">CV</a>
-        <a href="#/contact" data-route="contact">Contact Me</a>
       </nav>
 
       <div class="carriage">
@@ -75,52 +74,87 @@
 
       <div class="bio">
         <h1>Jin Song</h1>
-        <p>I’m an AI student interested in how people interact with AI and how language models express personality.</p>
+        <p>I’m a master’s student at Carnegie Mellon University, currently working with <a href="https://edahanoam.github.io/" target="_blank" rel="noopener">Noam Dahan</a> and <a href="https://www.daphnei.com/" target="_blank" rel="noopener">Daphne Ippolito</a> at the Language Technologies Institute (LTI).</p>
+        <p>I got into AI research in 2023 through security, and worked on several papers with <a href="https://yyyaoyuan.github.io/" target="_blank" rel="noopener">Yuan Yao</a>. Testing our methods on all kinds of models sparked my interest in multimodal AI, so I joined <a href="https://thudzj.github.io/" target="_blank" rel="noopener">Zhijie Deng</a>’s lab at Shanghai Jiao Tong University to work on vision-language-action models.</p>
+        <p>I’m currently interested in how AI behaves, and what that can tell us about ourselves. AI relies heavily on language, so studying where it differs from humans is a way to explore how much of human intelligence is captured by language.</p>
       </div>
     </section>
 
     <div class="reading" id="pages" hidden>
       <section id="research">
         <h2>Research</h2>
-        <div>
-          <article>
-            <h3>Personality in language models</h3>
-            <p>How consistent are a model’s responses when the same question is asked in different situations?</p>
-          </article>
-          <article>
-            <h3>How models interpret situations</h3>
-            <p>When people and language models read the same scene, which details shape their impressions?</p>
-          </article>
+        <p>You can find my papers on <a href="https://scholar.google.com/citations?hl=en&amp;user=njiUc7gAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
+        <div class="row">
+          <h3>Ongoing Research</h3>
+          <div>
+            <article>
+              <h4>Can we predict a model’s behavior from similar scenarios?</h4>
+              <p class="meta">With <a href="https://edahanoam.github.io/" target="_blank" rel="noopener">Noam Dahan</a> and <a href="https://www.daphnei.com/" target="_blank" rel="noopener">Daphne Ippolito</a></p>
+              <p>People don’t always act the same way, but they do behave alike in situations that feel similar to them. I’m testing whether this is true of language models. If it is, we could predict what a model will do in a new situation from what it did in similar ones.</p>
+            </article>
+          </div>
+        </div>
+        <div class="row">
+          <h3>Publications</h3>
+          <div>
+            <article>
+              <h4>Semi-Supervised Noise Adaptation: Transferring Knowledge from Noise Domain</h4>
+              <p class="meta">Yuan Yao, <strong>Jin Song</strong>, Huixia Li, Tongtong Yuan, Jiaqi Wu, Yu Zhang<br>ICML 2026</p>
+              <p>When labeled data is scarce, a model usually borrows knowledge from another dataset. A recent study found that this dataset doesn’t even have to be real: random noise can help too. We define this as a new problem, analyze in theory how noise affects learning, and propose a framework that uses it to improve performance.</p>
+              <p class="links"><a href="https://icml.cc/virtual/2026/poster/62189" target="_blank" rel="noopener" aria-label="Paper: Semi-Supervised Noise Adaptation">Paper</a>
+                <a href="https://arxiv.org/abs/2606.00558" target="_blank" rel="noopener" aria-label="arXiv: Semi-Supervised Noise Adaptation">arXiv</a>
+                <a href="https://github.com/AIResearch-Group/SSNA" target="_blank" rel="noopener" aria-label="Code: Semi-Supervised Noise Adaptation">Code</a></p>
+            </article>
+            <article>
+              <h4>Mantis: A Versatile Vision-Language-Action Model with Disentangled Visual Foresight</h4>
+              <p class="meta">Yi Yang, Xueqi Li, Yiyang Chen, <strong>Jin Song</strong>, Yihan Wang, Zipeng Xiao, Jiadi Su, You Qiaoben, Pengfei Liu, Zhijie Deng<br>CVPR 2026</p>
+              <p>Robots can learn to act better by predicting what they will see next. But when one model has to both predict and act, it has less capacity left to understand instructions. Mantis gives the prediction to a separate module. In real-world tests it outperformed π0.5, a leading open-source model, especially at instructions it had not seen before.</p>
+              <p class="links"><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Yang_Mantis_A_Versatile_Vision-Language-Action_Model_with_Disentangled_Visual_Foresight_CVPR_2026_paper.html" target="_blank" rel="noopener" aria-label="Paper: Mantis">Paper</a>
+                <a href="https://github.com/SJTU-DENG-Lab/Mantis" target="_blank" rel="noopener" aria-label="Code: Mantis">Code</a></p>
+            </article>
+            <article>
+              <h4>FedRE: A Representation Entanglement Framework for Model-Heterogeneous Federated Learning</h4>
+              <p class="meta">Yuan Yao, Lixu Wang, Jiaqi Wu, <strong>Jin Song</strong>, Simin Chen, Zehua Wang, Zijian Tian, Wei Chen, Huixia Li, Xiaoxiao Li<br>CVPR 2026</p>
+              <p>Federated learning trains a shared model while each participant’s data stays private, but most methods assume everyone uses the same architecture. FedRE removes that assumption. Each participant blends what its model has learned into a single representation, which lowers both privacy risk and communication cost.</p>
+              <p class="links"><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Yao_FedRE_A_Representation_Entanglement_Framework_for_Model-Heterogeneous_Federated_Learning_CVPR_2026_paper.html" target="_blank" rel="noopener" aria-label="Paper: FedRE">Paper</a>
+                <a href="https://github.com/AIResearch-Group/FedRE" target="_blank" rel="noopener" aria-label="Code: FedRE">Code</a></p>
+            </article>
+            <article>
+              <h4>Hashed Watermark as a Filter: A Unified Defense Against Forging and Overwriting Attacks in Neural Network Watermarking</h4>
+              <p class="meta">Yuan Yao, <strong>Jin Song</strong>, Jian Jin<br>AAAI 2026</p>
+              <p>A watermark hidden in a neural network’s weights can show who owns it, but attackers may forge a watermark or overwrite the original with their own. To defend against both, we use a hash function to turn a secret key into a watermark, then use that watermark to choose which weights will carry it.</p>
+              <p class="links"><a href="https://doi.org/10.1609/aaai.v40i42.40915" target="_blank" rel="noopener" aria-label="Paper: Hashed Watermark as a Filter">Paper</a>
+                <a href="https://arxiv.org/abs/2507.11137" target="_blank" rel="noopener" aria-label="arXiv: Hashed Watermark as a Filter">arXiv</a>
+                <a href="https://github.com/AIResearch-Group/NeuralMark" target="_blank" rel="noopener" aria-label="Code: Hashed Watermark as a Filter">Code</a></p>
+            </article>
+          </div>
         </div>
       </section>
       <section id="projects" hidden>
         <h2>Projects</h2>
-        <div>
-          <p>Experiments in interaction design, illustration and sound.</p>
-          <h3 class="topic">Selected projects</h3>
-          <article>
-            <h3>Night Train</h3>
-            <p>An illustrated personal website where the sky changes with local time and a passenger nods along to the piano.</p>
-          </article>
+        <div class="row">
+          <h3>Startup</h3>
+          <div>
+            <article>
+              <h4>InterFlow AI</h4>
+              <p class="meta">Founder, advised by <a href="https://www.normsadeh.org/" target="_blank" rel="noopener">Norman Sadeh</a></p>
+              <p>AI agents can reply so quickly that they break your focus. We’re designing a scheduler that predicts how long each agent will take and how long you’ll need to review its answer, then plans your work around both. We’re starting with due diligence at venture capital and consulting firms, where one person may have several AI agents researching companies at the same time.</p>
+            </article>
+          </div>
         </div>
-      </section>
-      <section id="contact" hidden>
-        <h2>Contact Me</h2>
-        <div>
-          <p>Get in touch with Jin Song.</p>
-          <h3 class="topic">Contact</h3>
-          <article>
-            <h3>Email</h3>
-            <p>Contact details are omitted from this preview.</p>
-          </article>
+        <div class="row">
+          <h3>Projects</h3>
+          <div>
+          </div>
         </div>
       </section>
     </div>
   </main>
   <footer>
-    Solo piano studies · It Must Be Love (Baden Powell &amp; Vinícius de Moraes) · Soirée (Earl Zindars)<br>
-    Piano samples from <a href="https://github.com/Tonejs/audio/tree/master/salamander">Salamander Grand Piano</a> by Alexander Holm,
-    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Samples transposed, sequenced and mixed for this demo.
+    <a href="mailto:JinSongResearch@outlook.com">JinSongResearch@outlook.com</a>
+    <a href="https://scholar.google.com/citations?hl=en&amp;user=njiUc7gAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+    <a href="https://github.com/Heartache-Doctor" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/jin-song-ai" target="_blank" rel="noopener">LinkedIn</a>
   </footer>
   <!-- SCRIPTS -->
 </body>

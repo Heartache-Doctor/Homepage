@@ -1,22 +1,21 @@
 # Night Train · Jin Song
 
-The site has four English-language views. Home, Research, Projects and Contact Me share one illustrated scene and music player. Each view has its own URL. The portrait greeting is optional.
+The site has three English-language views. Home, Research and Projects share one illustrated scene and music player. Each view has its own URL. The portrait greeting is optional.
 
-**Open [index.html](index.html) directly in a modern browser.** It contains the artwork, piano loops, beat maps, font, styles and scripts. It works offline, including when copied to another folder on its own. The two credit links in the footer open external websites.
+**Open [index.html](index.html) directly in a modern browser.** It contains the artwork, piano loops, beat maps, font, styles and scripts. It works offline, including when copied to another folder on its own. The footer on every view holds Jin’s email and profile links.
 
-**Before publishing**, review the draft research, project and contact text in [src/index.html](src/index.html). The CV link downloads `CV.pdf` directly. No PDF is included yet. Place the approved file next to the root `index.html` when available. It stays separate from the portable HTML.
+The page text in [src/index.html](src/index.html) is written for the site and approved by Jin. Keep its facts consistent with [CV.pdf](CV.pdf). The CV link downloads that PDF, which stays separate from the portable HTML. **When deploying, upload `index.html` and `CV.pdf` to the same folder.** All site paths are relative, so any folder works.
 
 ## Navigation
 
 | Destination | URL suffix | Behavior |
 | --- | --- | --- |
 | Home | `#/home` or no fragment | The train returns from the left and stops at the original portrait. |
-| Research | `#/research` | Research questions |
-| Projects | `#/projects` | Selected projects |
-| Contact Me | `#/contact` | Contact details |
+| Research | `#/research` | Ongoing research and publications |
+| Projects | `#/projects` | Startup and projects |
 | CV | `./CV.pdf` | Download without changing the current view |
 
-On leaving Home, the train takes 1.5 seconds to depart. The page then scrolls past the navigation and the first third of the city illustration. Scroll up to reach the navigation again. Switching between inner views lights the bridge in the direction of travel. Browser back and forward preserve the active scene and player.
+On leaving Home, the train takes 1.5 seconds to depart. The page then scrolls past the first third of the city illustration. The navigation stays pinned to the top of the window while scrolling. Switching between inner views lights the bridge in the direction of travel. Browser back and forward preserve the active scene and player.
 
 ## Edit and preview
 
@@ -39,7 +38,7 @@ On Windows, use `npm.cmd` in place of `npm` if PowerShell blocks the npm script.
 
 | File | Responsibility |
 | --- | --- |
-| [src/index.html](src/index.html) | Page title, navigation, player, controls, profile, inner views, CV link and credits |
+| [src/index.html](src/index.html) | Page title, navigation, player, controls, profile, inner views, CV link and contact footer |
 | [src/styles/layout.css](src/styles/layout.css) | Colors, type, responsive layout, scrolling scenery, weather states and controls |
 | [src/styles/greeting.css](src/styles/greeting.css) | Portrait hit area, keyboard focus and captions |
 | [src/styles/navigation.css](src/styles/navigation.css) | Navigation, panel layout, train layers and responsive scene crop |
@@ -71,5 +70,5 @@ After changing the layout, check a narrow phone and a desktop viewport. Verify t
 
 - [assets/art](assets/art) contains the finished passenger and hand illustrations. The original personal photos are unnecessary for the build and are excluded.
 - [assets/audio](assets/audio) contains the approved solo piano loops. `It-Must-Be-Love.wav` plays from 06:00 to just before 18:00. `Soiree.wav` plays overnight. The loops use rendered piano samples. Each array in [beats.json](assets/audio/beats.json) contains 96 beat positions in seconds and the loop endpoint. Keep each WAV paired with its timing data so the head movement stays in sync.
-- The arrangements use [Salamander Grand Piano](https://github.com/Tonejs/audio/tree/master/salamander) samples by Alexander Holm under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The samples were transposed, filtered, sequenced and mixed. Keep the credits in the footer. Check permissions for the underlying compositions separately before public distribution.
+- The arrangements use [Salamander Grand Piano](https://github.com/Tonejs/audio/tree/master/salamander) samples by Alexander Holm under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The samples were transposed, filtered, sequenced and mixed. The visible footer credit was removed at Jin’s request. The attribution remains in [music.js](src/scripts/music.js), which is embedded in the page source. Decide on a visible credit before publishing. Check permissions for the underlying compositions separately before public distribution.
 - [Instrument Sans](assets/fonts/instrument-sans/) is a local variable Latin font from `@fontsource-variable/instrument-sans` 5.3.1. The [SIL Open Font License](assets/fonts/instrument-sans/OFL.txt) is included in the portable page.

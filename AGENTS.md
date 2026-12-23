@@ -4,7 +4,7 @@
 
 - Use **Jin Song** as the public display name, with this spelling and order, in mockups, page titles, headings, greetings and metadata. The C14 sample identity is obsolete.
 - Keep all visitor-facing content in English, including controls, captions, accessibility labels and time- or weather-dependent messages. The browser locale should never change the site language.
-- Jin is an AI student interested in human–AI interaction. Use confirmed information for academic content. The current research examples and CV section are drafts. Keep the profile, research and CV directly accessible without interacting with the illustration.
+- Jin is an AI student interested in human–AI interaction. Use confirmed information for academic content. Keep facts consistent with the root `CV.pdf`, without copying its entries. Show Jin any new or changed copy for approval before adding it. Keep the profile, research and CV directly accessible without interacting with the illustration.
 
 ## Collaboration
 

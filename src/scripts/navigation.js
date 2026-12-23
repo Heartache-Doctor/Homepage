@@ -92,11 +92,11 @@ function setupNavigation(){
       panel.inert=panel.hidden
     }
   }
-  // Keep the same skyline crop on short pages and tall displays. Measure from
-  // the illustration's actual top, including the navigation above it.
+  // Keep the same skyline crop on short pages and tall displays. The pinned
+  // navigation covers the top of the viewport, so the crop starts below it.
   function readingPosition(){
     const rect=banner.getBoundingClientRect()
-    const y=Math.ceil(scrollY+rect.top+rect.height/3)
+    const y=Math.ceil(scrollY+rect.top-nav.offsetHeight+rect.height/3)
     root.style.setProperty('--drop',y+'px')
     return y
   }
@@ -119,7 +119,7 @@ function setupNavigation(){
     if(['PageDown','PageUp','Home','End','ArrowUp','ArrowDown',' '].includes(e.key))cancelAnimationFrame(scrollFrame)
   })
   function depart(){
-    window.scrollTo(0,0)
+    scrollToView(0)
     convoy.inert=true
     root.classList.add('travelling')
     const travel=banner.getBoundingClientRect().right-$('coaches').getBoundingClientRect().left+4
