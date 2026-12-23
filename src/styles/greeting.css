@@ -37,7 +37,7 @@
   );
 }
 #pane:has(#hello:focus-visible) {
-  box-shadow: inset 0 0 0 3px #ffdea0;
+  box-shadow: inset 0 0 0 3px var(--accent);
 }
 #hello:focus-visible {
   outline: 0;
@@ -57,7 +57,7 @@
   letter-spacing: 0.002em;
   text-align: center;
   text-wrap: balance;
-  color: #fff0ce;
+  color: var(--bright);
   text-shadow:
     0 1px 3px #0a0b14,
     0 0 8px #070918;

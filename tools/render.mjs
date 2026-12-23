@@ -55,8 +55,8 @@ export function render() {
   const styles = [
     '/*\n' + text(font + 'OFL.txt') + '\n*/',
     text(font + 'font.css').replace(
-      './latin.woff2',
-      'data:font/woff2;base64,' + base64(font + 'latin.woff2')
+      /\.\/(\w+\.woff2)/g,
+      (_, name) => 'data:font/woff2;base64,' + base64(font + name)
     ),
     text('src/styles/layout.css'),
     text('src/styles/scene.css'),
