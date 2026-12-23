@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { Script } from 'node:vm'
@@ -7,7 +8,7 @@ import { render } from '../tools/render.mjs'
 const read = path => readFileSync(new URL('../' + path, import.meta.url))
 const html = render()
 
-test('the portable homepage is current and contains the runtime assets', () => {
+test('the built homepage is current, contains its artwork and stays small', () => {
   assert.ok(
     read('index.html').equals(Buffer.from(html)),
     'Run npm run build after editing the source.'
@@ -15,7 +16,8 @@ test('the portable homepage is current and contains the runtime assets', () => {
   assert.ok(!/__[A-Z]+__|<!-- (STYLES|SCRIPTS) -->/.test(html))
   assert.ok(!/file:\/\/|<script[^>]+src=|<link\b|@import\b/i.test(html))
   assert.ok(html.includes('data:font/woff2;base64,'))
-  assert.equal(html.split('data:image/png;base64,').length - 1, 2)
+  assert.equal(html.split('data:image/webp;base64,').length - 1, 2)
+  assert.ok(html.length < 2 * 1048576, 'Keep music and original artwork out of the page.')
   const script = html.match(/<script>([\s\S]*?)<\/script>/)
   assert.ok(script)
   new Script(script[1], { filename: 'homepage.js' })
@@ -151,19 +153,23 @@ test('the Home greeting keeps its introduction and all 16 weather replies', () =
 })
 
 const timing = JSON.parse(read('assets/audio/beats.json'))
-for (const [part, filename] of Object.entries({
-  day: 'It-Must-Be-Love.wav',
-  night: 'Soiree.wav'
-})) {
-  test(part + ' piano loop is embedded and matches its beat map', () => {
-    const audio = read('assets/audio/' + filename)
-    assert.ok(html.includes(audio.toString('base64')))
-    assert.equal(audio.toString('ascii', 0, 4), 'RIFF')
-    assert.equal(audio.toString('ascii', 8, 12), 'WAVE')
-    const bytesPerSecond = audio.readUInt32LE(28)
-    const data = audio.indexOf('data', 36)
+for (const [part, name] of Object.entries({ day: 'It-Must-Be-Love', night: 'Soiree' })) {
+  test(part + ' piano loop is lossless, loads on Play and matches its beat map', () => {
+    const wav = read('assets/audio/' + name + '.wav')
+    assert.equal(wav.toString('ascii', 0, 4), 'RIFF')
+    assert.equal(wav.toString('ascii', 8, 12), 'WAVE')
+    const data = wav.indexOf('data', 36)
     assert.ok(data >= 36)
-    const duration = audio.readUInt32LE(data + 4) / bytesPerSecond
+    const size = wav.readUInt32LE(data + 4)
+    const samples = wav.subarray(data + 8, data + 8 + size)
+
+    // A FLAC file stores the MD5 of the samples it was made from.
+    const flac = read('assets/audio/' + name + '.flac')
+    assert.equal(flac.toString('ascii', 0, 4), 'fLaC')
+    assert.equal(flac.toString('hex', 26, 42), createHash('md5').update(samples).digest('hex'))
+    assert.ok(html.includes("src: './assets/audio/" + name + ".flac'"))
+
+    const duration = size / wav.readUInt32LE(28)
     const beats = timing[part]
     assert.equal(beats[0], 0)
     assert.equal(beats.length, 97)

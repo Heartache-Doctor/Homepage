@@ -1,20 +1,21 @@
 // Two solo piano loops, one for the day and one for the night.
-// Silent until the visitor presses Play. The earbud follows the same choice.
+// Silent until the visitor presses Play, and only then is a loop downloaded.
+// The earbud follows the same choice.
 const repertoire = {
-  day: { name: 'It Must Be Love', content: '__DAY__' },
-  night: { name: 'Soirée', content: '__NIGHT__' }
+  day: { name: 'It Must Be Love', src: './assets/audio/It-Must-Be-Love.flac' },
+  night: { name: 'Soirée', src: './assets/audio/Soiree.flac' }
 }
 
 const beatTimes = __TIMING__
 let context,
   master,
   score = null,
+  sounding = null,
   playing = false,
   wearing = false
 let wanted = false,
-  ready = false,
-  freezeTimer,
-  failed = false
+  failed = false,
+  freezeTimer
 
 // Position in beats, interpolated between the mapped beat times.
 function beatAt(times, elapsed) {
@@ -30,19 +31,21 @@ function beatAt(times, elapsed) {
 }
 
 function musicPosition() {
-  const track = repertoire[score]
-  if (!track?.source) return 0
-  const times = beatTimes[score]
+  if (!sounding) return 0
+  const times = beatTimes[sounding.score]
   return beatAt(
     times,
-    ((context.currentTime - track.origin) * times[times.length - 1]) / track.buffer.duration
+    ((context.currentTime - sounding.origin) * times[times.length - 1]) / sounding.duration
   )
 }
 
 function showPlayer() {
-  playing = !!(ready && wanted && context?.state === 'running')
-  $('music').setAttribute('aria-pressed', String(playing))
-  $('musicText').textContent = failed ? 'Retry audio' : playing ? 'Pause music' : 'Play music'
+  const waiting = wanted && sounding?.score !== score
+  playing = !!(sounding && wanted && context.state === 'running')
+  const on = playing || waiting
+  $('music').setAttribute('aria-pressed', String(on))
+  $('music').setAttribute('aria-busy', String(waiting))
+  $('musicText').textContent = failed ? 'Retry audio' : on ? 'Pause music' : 'Play music'
   $('music').title = $('musicText').textContent + ' · ' + repertoire[score].name
   $('music').setAttribute('aria-label', $('music').title)
 }
@@ -58,33 +61,63 @@ function fade(node, value, seconds) {
   node.gain.linearRampToValueAtTime(value, now + seconds)
 }
 
-// The day loop always starts from its first beat.
-function cueDay(when) {
-  const track = repertoire.day
-  if (track.source) {
-    const old = track.source,
-      previous = track.level
-    fade(previous, 0, 0.025)
-    if (track.started) {
-      old.onended = () => {
-        old.disconnect()
-        previous.disconnect()
-      }
-      old.stop(context.currentTime + 0.03)
-    } else {
-      old.disconnect()
-      previous.disconnect()
-    }
+// Each loop is downloaded once. A failed download can be tried again.
+function load(track) {
+  track.buffer ??= fetch(track.src)
+    .then(response => {
+      if (!response.ok) throw new Error(track.src + ' returned ' + response.status)
+      return response.arrayBuffer()
+    })
+    .then(bytes => context.decodeAudioData(bytes))
+    .catch(error => {
+      track.buffer = null
+      throw error
+    })
+  return track.buffer
+}
+
+function drop(old, seconds) {
+  if (!old) return
+  if (seconds) fade(old.level, 0, seconds)
+  old.source.onended = () => old.level.disconnect()
+  old.source.stop(context.currentTime + seconds)
+}
+
+// A loop always starts from its first beat. The day loop enters after a short
+// gap, while the night loop fades in under the end of the day.
+function cue(choice, buffer) {
+  const old = sounding,
+    now = context.currentTime
+  const origin = now + (old && choice === 'day' ? 0.37 : 0.028)
+  const source = context.createBufferSource(),
+    level = context.createGain()
+  source.buffer = buffer
+  source.loop = true
+  source.connect(level).connect(master)
+  source.start(origin)
+  sounding = { score: choice, source, level, origin, duration: buffer.duration }
+  if (!old) fade(master, 0.62, 0.012)
+  else if (choice === 'night') {
+    level.gain.value = 0
+    fade(level, 1, 1.35)
   }
-  track.source = context.createBufferSource()
-  track.source.buffer = track.buffer
-  track.source.loop = true
-  track.level = context.createGain()
-  track.source.connect(track.level).connect(master)
-  track.started = score === 'day'
-  track.level.gain.value = track.started ? 1 : 0
-  track.origin = when
-  if (track.started) track.source.start(when)
+  drop(old, choice === 'day' ? 0.55 : 1.35)
+}
+
+async function playScore() {
+  const choice = score
+  try {
+    const buffer = await load(repertoire[choice])
+    // The visitor may have paused, or the hour changed, during the download.
+    if (wanted && score === choice && sounding?.score !== choice) cue(choice, buffer)
+  } catch (error) {
+    if (!wanted || score !== choice) return
+    console.error(error)
+    failed = true
+    silence()
+    syncEarbud()
+  }
+  showPlayer()
 }
 
 function selectScore(h) {
@@ -92,82 +125,43 @@ function selectScore(h) {
   if (score === choice) return
   score = choice
   $('song').textContent = repertoire[choice].name
-  if (ready) {
-    if (choice === 'day') {
-      fade(repertoire.night.level, 0, playing ? 0.55 : 0.02)
-      cueDay(context.currentTime + (playing ? 0.37 : 0.028))
-    } else {
-      fade(repertoire.day.level, 0, playing ? 1.35 : 0.02)
-      fade(repertoire.night.level, 1, playing ? 1.35 : 0.02)
-    }
-  }
+  if (wanted) playScore()
   showPlayer()
 }
 
-function requestSound() {
-  if (!context || !wanted || context.state === 'closed') return
-  clearTimeout(freezeTimer)
-  // Request in this event's call stack, including while the piano is decoding.
-  context.resume().then(showPlayer, showPlayer)
-  const enteringDay = score === 'day' && (!ready || context.currentTime <= repertoire.day.origin)
-  if (master) fade(master, 0.62, enteringDay ? 0.012 : 0.17)
+function silence() {
+  wanted = false
+  wearing = false
+  fade(master, 0, 0.17)
+  freezeTimer = setTimeout(() => context.suspend(), 210)
 }
 
-async function bootMusic() {
-  try {
+function requestSound() {
+  wanted = true
+  wearing = true
+  failed = false
+  clearTimeout(freezeTimer)
+  if (!context) {
     context = new AudioContext({ latencyHint: 'playback' })
     context.onstatechange = showPlayer
     master = context.createGain()
     master.gain.value = 0
     master.connect(context.destination)
-    // Browsers that allow autoplay start the clock at once. Hold it until Play.
-    context.suspend()
-    await Promise.all(
-      Object.values(repertoire).map(async track => {
-        const raw = atob(track.content)
-        const bytes = new Uint8Array(raw.length)
-        for (let i = 0; i < bytes.length; i++) bytes[i] = raw.charCodeAt(i)
-        track.buffer = await context.decodeAudioData(bytes.buffer)
-      })
-    )
-    const when = context.currentTime + 0.028
-    cueDay(when)
-    const night = repertoire.night
-    night.source = context.createBufferSource()
-    night.source.buffer = night.buffer
-    night.source.loop = true
-    night.level = context.createGain()
-    night.level.gain.value = score === 'night' ? 1 : 0
-    night.source.connect(night.level).connect(master)
-    night.origin = when
-    night.source.start(when)
-    ready = true
-    showPlayer()
-  } catch (error) {
-    console.error(error)
-    failed = true
-    wearing = false
-    showPlayer()
   }
+  // Resume inside the click itself. Browsers refuse it after the download.
+  context.resume().then(showPlayer, showPlayer)
+  if (sounding && sounding.score !== score) {
+    drop(sounding, 0)
+    sounding = null
+  }
+  if (sounding) fade(master, 0.62, 0.17)
+  else playScore()
 }
 
 $('music').onclick = () => {
-  if (failed) {
-    location.reload()
-    return
-  }
-  if (playing) {
-    wanted = false
-    wearing = false
-    fade(master, 0, 0.17)
-    freezeTimer = setTimeout(() => {
-      if (!wanted) context.suspend()
-    }, 210)
-  } else {
-    wanted = true
-    wearing = true
-    requestSound()
-  }
+  // A second click during the download cancels it.
+  if ($('music').getAttribute('aria-pressed') === 'true') silence()
+  else requestSound()
   syncEarbud()
   showPlayer()
 }

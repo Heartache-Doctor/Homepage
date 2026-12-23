@@ -108,6 +108,9 @@ nav a:hover {
 #music[aria-pressed='false'] .pause {
   display: none;
 }
+#music[aria-busy='true'] svg {
+  opacity: 0.5;
+}
 #song {
   white-space: nowrap;
 }

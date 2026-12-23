@@ -32,10 +32,8 @@ export function render() {
   ].join('\n')
 
   const assets = {
-    __PORTRAIT__: 'data:image/png;base64,' + base64('assets/art/passenger.png'),
-    __HAND__: 'data:image/png;base64,' + base64('assets/art/hand.png'),
-    __DAY__: base64('assets/audio/It-Must-Be-Love.wav'),
-    __NIGHT__: base64('assets/audio/Soiree.wav'),
+    __PORTRAIT__: 'data:image/webp;base64,' + base64('assets/art/passenger.webp'),
+    __HAND__: 'data:image/webp;base64,' + base64('assets/art/hand.webp'),
     __TIMING__: JSON.stringify(JSON.parse(text('assets/audio/beats.json')))
   }
   const scripts = order

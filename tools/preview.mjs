@@ -2,7 +2,7 @@ import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { render } from './render.mjs'
 
-// Serves the page from source on every request, plus the CV download.
+// Serves the page from source on every request, plus the CV and the piano loops.
 const host = '127.0.0.1'
 const port = Number(process.env.PORT || 4173)
 
@@ -15,6 +15,9 @@ async function respond(path) {
       { 'Content-Type': 'application/pdf' },
       await readFile(new URL('../CV.pdf', import.meta.url))
     ]
+  }
+  if (/^\/assets\/audio\/[\w-]+\.flac$/.test(path)) {
+    return [{ 'Content-Type': 'audio/flac' }, await readFile(new URL('..' + path, import.meta.url))]
   }
 }
 

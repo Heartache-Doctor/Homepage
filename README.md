@@ -4,7 +4,7 @@ The personal homepage of Jin Song, set in an illustrated night train.
 
 The train follows the visitor's local time, from dawn to night, and each visit brings rain, snow, clouds or a clear sky. Home, Research and Projects share one moving scene. Click the passenger to say hello, or press play and they put in an earbud.
 
-The site is plain HTML, CSS and JavaScript with no dependencies. The build puts everything into one [index.html](index.html), so you can open that file directly in a browser, even offline. Only the CV download needs [CV.pdf](CV.pdf) next to it.
+The site is plain HTML, CSS and JavaScript with no dependencies. The build puts the page, artwork and font into one [index.html](index.html). The music is a separate download that starts only when a visitor presses play.
 
 ## Run it locally
 
@@ -33,7 +33,16 @@ To add a project, copy the InterFlow AI `<article>` in `src/index.html` into the
 
 ## Publish
 
-Upload `index.html` and `CV.pdf` to the same folder on any static host. All paths are relative, so a subfolder works too.
+Upload these files to any static host and keep the folders as they are:
+
+```text
+index.html
+CV.pdf
+assets/audio/It-Must-Be-Love.flac
+assets/audio/Soiree.flac
+```
+
+All paths are relative, so a subfolder works too. Browsers block the music when `index.html` is opened straight from disk, so use `npm start` to hear it.
 
 ## How it is organized
 
@@ -62,10 +71,26 @@ The scripts share one scope and load in this order, set in [tools/render.mjs](to
 | `river.js` | The river view behind the inner pages |
 | `navigation.js` | Routes and the transitions between views |
 
+## Originals and compressed files
+
+The site uses the compressed files. The originals stay in the same folders so you can convert them again.
+
+| Original | Used on the site | Conversion |
+| --- | --- | --- |
+| `assets/audio/*.wav` | `*.flac` | Lossless |
+| `assets/art/*.png` | `*.webp` | Quality 90 |
+
+After changing an original, convert it with [FFmpeg](https://ffmpeg.org), then run the build and the tests:
+
+```sh
+ffmpeg -i assets/audio/Soiree.wav -compression_level 12 assets/audio/Soiree.flac
+ffmpeg -i assets/art/hand.png -c:v libwebp -quality 90 assets/art/hand.webp
+```
+
 ## Good to know
 
 - **Time.** The page uses the clock and time zone of the visitor's device. It never asks for their location. To preview another hour, run `localHour = () => 21.5` in the browser console. Reload to undo it.
-- **Music.** The page is silent until the visitor presses play. One loop plays from 06:00 to 18:00 and the other overnight. The passenger nods along using [beats.json](assets/audio/beats.json), so replace a loop and its beat times together.
+- **Music.** The page is silent until the visitor presses play. Only the loop for that time of day is downloaded. One loop plays from 06:00 to 18:00 and the other overnight. The passenger nods along using [beats.json](assets/audio/beats.json), so replace a loop and its beat times together.
 - **Reduced motion.** If the visitor's system asks for less motion, the scene stays still. Music, dialogue and navigation still work.
 
 ## Credits
