@@ -13,14 +13,27 @@ test('the built homepage is current, contains its artwork and stays small', () =
     read('index.html').equals(Buffer.from(html)),
     'Run npm run build after editing the source.'
   )
-  assert.ok(!/__[A-Z]+__|<!-- (STYLES|SCRIPTS) -->/.test(html))
-  assert.ok(!/file:\/\/|<script[^>]+src=|<link\b|@import\b/i.test(html))
+  assert.ok(!/__[A-Z]+__|<!-- (SHARE|STYLES|SCRIPTS) -->/.test(html))
+  assert.ok(!/file:\/\/|<script[^>]+src=|<link rel="stylesheet|@import\b/i.test(html))
   assert.ok(html.includes('data:font/woff2;base64,'))
   assert.equal(html.split('data:image/webp;base64,').length - 1, 2)
   assert.ok(html.length < 2 * 1048576, 'Keep music and original artwork out of the page.')
   const script = html.match(/<script>([\s\S]*?)<\/script>/)
   assert.ok(script)
   new Script(script[1], { filename: 'homepage.js' })
+})
+
+test('the page has an icon and a share card that matches Home', () => {
+  const content = name => html.match(new RegExp('="' + name + '" content="([^"]*)"'))?.[1]
+  assert.equal(content('og:title'), 'Jin Song')
+  const intro = html.match(/<h1>.*?<\/h1>\s*<p>([\s\S]*?)<\/p>/)[1].replace(/<[^>]+>/g, '')
+  assert.equal(content('description'), intro)
+  assert.equal(content('og:description'), intro)
+  assert.ok(content('og:image').endsWith('/assets/share/preview.jpg'))
+  assert.equal(read('assets/share/preview.jpg').toString('hex', 0, 3), 'ffd8ff')
+  const icons = [...html.matchAll(/<link rel="[^"]*icon" href="\.\/([^"]+)"/g)]
+  assert.equal(icons.length, 3)
+  for (const [, path] of icons) assert.ok(read(path).length)
 })
 
 test('the profile and navigation are available before the optional greeting', () => {

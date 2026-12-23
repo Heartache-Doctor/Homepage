@@ -27,6 +27,7 @@ The preview reads the source files on every request, so save and refresh to see 
 | Text and links | [src/index.html](src/index.html) |
 | What the passenger says | [src/scripts/greeting.js](src/scripts/greeting.js) |
 | Colors, type and page layout | [src/styles/layout.css](src/styles/layout.css) |
+| Tab icon and share picture | `assets/share/` |
 | The CV | Replace [CV.pdf](CV.pdf) and keep the name |
 
 To add a project, copy the InterFlow AI `<article>` in `src/index.html` into the empty `<div>` under the second "Projects" heading. Then run the build and the tests.
@@ -40,7 +41,10 @@ index.html
 CV.pdf
 assets/audio/It-Must-Be-Love.flac
 assets/audio/Soiree.flac
+assets/share/
 ```
+
+Before you publish, put the site's full address in `homepage` in [package.json](package.json) and run the build. LinkedIn and similar sites need it to show the preview picture.
 
 All paths are relative, so a subfolder works too. Browsers block the music when `index.html` is opened straight from disk, so use `npm start` to hear it.
 
@@ -52,7 +56,7 @@ CV.pdf              CV offered in the navigation
 src/index.html      Page content
 src/styles/         layout: page · scene: illustration · greeting: captions
 src/scripts/        Scene, music and navigation
-assets/             Artwork, piano loops, beat times and font
+assets/             Artwork, piano loops, beat times, font and share picture
 tools/              Preview server and build
 tests/              Automated checks
 ```

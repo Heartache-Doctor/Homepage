@@ -10,6 +10,7 @@ function setupNavigation() {
   const links = [...nav.querySelectorAll('[data-route]')]
   const routes = links.map(link => link.dataset.route)
   const panels = [...pages.children]
+  const siteTitle = document.title
   const line = document.createElement('span')
   line.id = 'activeLine'
   line.setAttribute('aria-hidden', 'true')
@@ -96,6 +97,10 @@ function setupNavigation() {
         { duration: ms, easing: 'cubic-bezier(.24,.72,.27,1)' }
       )
     }
+  }
+  function nameTab() {
+    const link = links[routes.indexOf(requested)]
+    document.title = requested === 'home' ? siteTitle : link.textContent + ' · ' + siteTitle
   }
   function settle(route) {
     const home = route === 'home'
@@ -232,6 +237,7 @@ function setupNavigation() {
   function navigate(route) {
     if (route === requested) return
     requested = route
+    nameTab()
     highlight(360)
     // Multiple clicks while departing only change the destination.
     if (root.classList.contains('travelling') && active === 'home' && route !== 'home') return
@@ -266,6 +272,7 @@ function setupNavigation() {
   layoutObserver.observe(banner)
   document.fonts.ready.then(() => highlight())
   settle(active)
+  nameTab()
   highlight()
   if (active !== 'home') window.scrollTo(0, readingPosition())
   startRiver(root, plate, banner)

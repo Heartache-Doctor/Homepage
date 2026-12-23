@@ -2,22 +2,24 @@ import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { render } from './render.mjs'
 
-// Serves the page from source on every request, plus the CV and the piano loops.
+// Serves the page from source on every request, plus the files it links to.
 const host = '127.0.0.1'
 const port = Number(process.env.PORT || 4173)
+const types = {
+  pdf: 'application/pdf',
+  flac: 'audio/flac',
+  jpg: 'image/jpeg',
+  png: 'image/png',
+  svg: 'image/svg+xml'
+}
 
 async function respond(path) {
   if (path === '/' || path === '/index.html') {
     return [{ 'Content-Type': 'text/html; charset=utf-8' }, render()]
   }
-  if (path === '/CV.pdf') {
-    return [
-      { 'Content-Type': 'application/pdf' },
-      await readFile(new URL('../CV.pdf', import.meta.url))
-    ]
-  }
-  if (/^\/assets\/audio\/[\w-]+\.flac$/.test(path)) {
-    return [{ 'Content-Type': 'audio/flac' }, await readFile(new URL('..' + path, import.meta.url))]
+  const [, type] = path.match(/^\/(?:CV|assets\/(?:audio|share)\/[\w-]+)\.(\w+)$/) || []
+  if (types[type]) {
+    return [{ 'Content-Type': types[type] }, await readFile(new URL('..' + path, import.meta.url))]
   }
 }
 

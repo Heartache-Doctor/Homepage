@@ -189,6 +189,10 @@ h3 {
   line-height: 1.2;
   color: var(--accent);
   overflow-wrap: anywhere;
+  /* Stay beside a long list while it scrolls. */
+  position: sticky;
+  top: calc(var(--bar) + 28px);
+  align-self: start;
 }
 h4 {
   max-width: 36em;
@@ -312,6 +316,7 @@ footer a {
     display: block;
   }
   h3 {
+    position: static;
     margin-bottom: 22px;
   }
   article + article {

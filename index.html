@@ -4,6 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jin Song</title>
+  <meta name="description" content="I'm a master's student at Carnegie Mellon University, currently working with Noam Dahan and Daphne Ippolito at the Language Technologies Institute (LTI).">
+  <meta name="theme-color" content="#101a2c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jin Song">
+  <meta property="og:description" content="I'm a master's student at Carnegie Mellon University, currently working with Noam Dahan and Daphne Ippolito at the Language Technologies Institute (LTI).">
+  <meta property="og:image" content="./assets/share/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A long-haired man with glasses in a warm train carriage looking across a river at the city.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/share/icon.png" sizes="180x180" type="image/png">
+  <link rel="icon" href="./assets/share/icon.svg" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/share/icon.png">
   <style>
 /*
 Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans) InstrumentSans-Italic[wdth,wght].ttf: Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
@@ -301,6 +314,10 @@ h3 {
   line-height: 1.2;
   color: var(--accent);
   overflow-wrap: anywhere;
+  /* Stay beside a long list while it scrolls. */
+  position: sticky;
+  top: calc(var(--bar) + 28px);
+  align-self: start;
 }
 h4 {
   max-width: 36em;
@@ -424,6 +441,7 @@ footer a {
     display: block;
   }
   h3 {
+    position: static;
     margin-bottom: 22px;
   }
   article + article {
@@ -2162,6 +2180,7 @@ function setupNavigation() {
   const links = [...nav.querySelectorAll('[data-route]')]
   const routes = links.map(link => link.dataset.route)
   const panels = [...pages.children]
+  const siteTitle = document.title
   const line = document.createElement('span')
   line.id = 'activeLine'
   line.setAttribute('aria-hidden', 'true')
@@ -2248,6 +2267,10 @@ function setupNavigation() {
         { duration: ms, easing: 'cubic-bezier(.24,.72,.27,1)' }
       )
     }
+  }
+  function nameTab() {
+    const link = links[routes.indexOf(requested)]
+    document.title = requested === 'home' ? siteTitle : link.textContent + ' · ' + siteTitle
   }
   function settle(route) {
     const home = route === 'home'
@@ -2384,6 +2407,7 @@ function setupNavigation() {
   function navigate(route) {
     if (route === requested) return
     requested = route
+    nameTab()
     highlight(360)
     // Multiple clicks while departing only change the destination.
     if (root.classList.contains('travelling') && active === 'home' && route !== 'home') return
@@ -2418,6 +2442,7 @@ function setupNavigation() {
   layoutObserver.observe(banner)
   document.fonts.ready.then(() => highlight())
   settle(active)
+  nameTab()
   highlight()
   if (active !== 'home') window.scrollTo(0, readingPosition())
   startRiver(root, plate, banner)
