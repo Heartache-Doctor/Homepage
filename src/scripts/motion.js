@@ -1,9 +1,10 @@
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+// The visitor's own clock, in their system time zone.
 function localHour(){
  const now=new Date()
  return now.getHours()+now.getMinutes()/60+now.getSeconds()/3600
 }
-let still=reduce.matches,visible=true,clock=localHour(),mode='local',t=0,previous=0
+let still=reduce.matches,visible=true,clock=localHour(),t=0,previous=0
 let progress=0,angle=0,lastPaint=-10,lastHour=-1,dirty=true
 const clamp=x=>Math.min(1,Math.max(0,x))
 const smooth=x=>clamp(x)**2*(3-2*clamp(x))
@@ -83,11 +84,6 @@ function sky(){
   const rgb=[0,2,4].map(j=>{const v=s=>parseInt(s[n+1].slice(j,j+2),16);return Math.round(v(a)+(v(b)-v(a))*f)})
   $('art').style.setProperty(name,'rgb('+skyMix(rgb,n,midnight).join(',')+')')
  })
- const minutes=Math.floor(h*60+1e-7)
- const label=String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0')
- $('time').textContent=label
- $('hour').setAttribute('aria-valuetext',label)
- $('hour').value=minutes
  const theta=(h-6)*Math.PI/12
  pos('sun',translate(-24*Math.cos(theta),10-55*Math.sin(theta)))
  pos('moon',translate(23*Math.cos(theta),20+54*Math.sin(theta)))
@@ -95,27 +91,19 @@ function sky(){
  lastHour=clock
  selectScore(h)
 }
-function controls(){
+// The scene holds still only for visitors whose system asks for reduced motion.
+function matchMotion(){
+ still=reduce.matches
  document.body.classList.toggle('still',still)
- $('pause').textContent=still?'Play scene':'Pause scene'
- $('speed').value=mode
  dirty=true
 }
-$('pause').onclick=()=>{still=!still;controls()}
-$('speed').onchange=e=>{
- mode=e.target.value
- if(mode==='local')clock=localHour()
- if(mode==='fast')still=false
- controls();sky()
-}
-$('hour').oninput=e=>{clock=Number(e.target.value)/60;mode='hold';controls();sky()}
 function syncTime(){
- if(mode==='local'&&!document.hidden&&(!still||reduce.matches)){clock=localHour();sky()}
+ if(!document.hidden){clock=localHour();sky()}
 }
 setInterval(syncTime,1000)
 document.addEventListener('visibilitychange',syncTime)
 window.addEventListener('pageshow',syncTime)
-reduce.onchange=()=>{still=reduce.matches;controls()}
+reduce.onchange=matchMotion
 // The river stays on screen after the passenger's carriage moves out of view.
 new IntersectionObserver(([e])=>{
  visible=e.isIntersecting
@@ -129,17 +117,13 @@ function frame(ms){
  if(ms-lastPaint<30&&!dirty)return
  const dt=Math.min(.065,(ms-previous)/1000)
  previous=lastPaint=ms
- if(!still){
-  t+=dt
-  if(mode==='fast')clock=(clock+dt/8)%24
-  if(mode==='local'&&dirty)clock=localHour()
- }
+ if(!still)t+=dt
  if(Math.abs(lastHour-clock)>.014||dirty)sky()
  rider(dt)
  drawWeather(t)
  dirty=false
 }
-controls()
+matchMotion()
 sky()
 resizeWeather()
 new ResizeObserver(resizeWeather).observe($('art'))

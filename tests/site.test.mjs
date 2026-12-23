@@ -46,6 +46,13 @@ test('music and the earbud are off until the visitor presses Play', () => {
   assert.doesNotMatch(html, /Salamander|Alexander Holm|Click for sound/)
 })
 
+test('the scene follows the local clock and a random sky without a control panel', () => {
+  const markup = html.slice(0, html.indexOf('<script>'))
+  assert.doesNotMatch(markup, /data-climate|id="(?:climates|time|hour|speed|pause)"|type="range"|<select/)
+  assert.match(read('src/scripts/weather.js').toString(), /weather=keysWeather\[Math\.floor\(Math\.random\(\)\*keysWeather\.length\)\]/)
+  assert.match(read('src/scripts/motion.js').toString(), /now\.getHours\(\)/)
+})
+
 test('the preview and portable build include the same scene and navigation sources', () => {
   for (const name of ['coaches', 'river', 'navigation', 'greeting']) {
     assert.ok(html.includes(read('src/scripts/' + name + '.js').toString()))

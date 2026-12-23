@@ -145,14 +145,7 @@ footer a{display:flex;align-items:center;min-height:44px}
 #stars{opacity:var(--night)}
 #moon{opacity:var(--night)}
 #sun{opacity:calc(1 - var(--night))}
-.settings{display:flex;justify-content:center;align-items:center;gap:20px;font-size:13px;color:#dacfc5;min-height:54px}
-#time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--accent);min-width:3em;text-align:center}
-#hour{margin:0;width:clamp(106px,13vw,220px);appearance:none;background:transparent;height:40px;touch-action:pan-y}
-#hour::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,#4f6193,#ffa077 26%,#ffdda1 49%,#f98257 76%,#4f6193);border-radius:4px}
-#hour::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:100%;background:#ffedd1;margin-top:-4px;box-shadow:0 0 0 2px #152039}
-#hour::-moz-range-track{background:linear-gradient(90deg,#4f6193,#ffa077 26%,#ffdda1 49%,#f98257 76%,#4f6193);height:4px}
-#hour::-moz-range-thumb{background:#ffedd1;border:none}
-.bio{text-align:center;padding:clamp(16px,1.7vw,42px) var(--g) clamp(58px,6vw,120px)}
+.bio{text-align:center;padding:clamp(36px,3.6vw,80px) var(--g) clamp(58px,6vw,120px)}
 h1{font-size:clamp(72px,7vw,140px);font-weight:460;letter-spacing:-.065em;line-height:1;color:#ffe8cb}
 .bio p{font-size:clamp(17px,1.36vw,27px);line-height:1.55;max-width:37em;margin:1em auto 0;text-align:left;letter-spacing:-.01em;text-wrap:pretty}
 .bio h1+p{margin-top:1.7em}
@@ -180,9 +173,7 @@ nav{gap:4vw;font-size:15px;font-weight:500}
 #music{gap:6px}
 #music svg{width:18px}
 #art{height:min(77vw,360px)}
-.settings{gap:3.25vw;font-size:12px}
-#hour{width:27vw}
-.bio{padding:18px var(--g) 50px}
+.bio{padding:34px var(--g) 50px}
 h1{font-size:clamp(50px,16vw,84px)}
 .row{display:block}
 .row>h3{margin-bottom:22px}
@@ -208,29 +199,6 @@ nav{font-size:14px;gap:3vw}
 [data-weather=cloud]{--vapour:#debbc2!important}
 #art:not([data-weather=clear]) :is(.litCloud,#stars,.celestial){display:none}
 [data-weather=clear] .orb{opacity:.98}
-#climates,.clockrow,#climates button{display:flex;align-items:center;justify-content:center;white-space:nowrap}
-#pause{min-width:6em}
-#climates{gap:8px}
-#climates button{gap:6px;padding:0 8px;position:relative;color:#c1ccdd}
-#climates button[aria-pressed=true],#climates button:hover{color:#ffc18c}
-#climates button[aria-pressed=true]:after{position:absolute;content:'';bottom:4px;left:8px;right:8px;height:1.5px;background:currentColor}
-#climates svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
-.clockrow{gap:16px}
-#speed{background:var(--paper);color:inherit;font:inherit;border:0;padding:6px 0;cursor:pointer;min-height:42px;color-scheme:dark}
-.settings{gap:clamp(22px,4vw,82px);padding-top:5px}
-@media(max-width:820px){
- .settings{flex-direction:column;gap:0;padding:4px 0 0}
- #climates{gap:clamp(2px,2.2vw,22px)}
- #climates button{font-size:13px;padding:0 5px;gap:4px}
- .clockrow{width:min(94%,490px);gap:clamp(6px,2.2vw,16px)}
- #hour{flex:1;min-width:50px}
- .bio{padding-top:12px}
-}
-@media(max-width:360px){
- #climates{gap:1px}
- #climates button{font-size:12px}
- #time{font-size:12px}
-}
 
 .carriage{position:relative;overflow:hidden}
 #pane{
@@ -348,37 +316,6 @@ body:not([data-sky="clear"]) #world .clear{display:none}
           </div>
         </div>
         <canvas id="air" aria-hidden="true"></canvas>
-      </div>
-
-      <div class="settings" role="group" aria-label="Train scene controls">
-        <div id="climates" role="group" aria-label="Weather">
-          <button type="button" data-climate="rain">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14a4 4 0 0 1-.4-8 7 7 0 0 1 13.1 1 3.6 3.6 0 1 1 .4 7zM8 17l-1 3m6-3-1 4m6-4-1 3"/></svg>
-            Rain
-          </button>
-          <button type="button" data-climate="snow">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M2.5 6.5l19 11m-19 0 19-11M9 3l3 3 3-3M9 21l3-3 3 3M3 10l4-1-1-4M18 19l-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1"/></svg>
-            Snow
-          </button>
-          <button type="button" data-climate="cloud">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16a4 4 0 0 1-.4-8 7 7 0 0 1 13.1 1 3.6 3.6 0 1 1 .4 7zM7 20h11"/></svg>
-            Overcast
-          </button>
-          <button type="button" data-climate="clear">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.8"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
-            Clear
-          </button>
-        </div>
-        <div class="clockrow">
-          <span id="time">--:--</span>
-          <input id="hour" type="range" min="0" max="1439" step="1" aria-label="Time of day">
-          <select id="speed" aria-label="Time mode">
-            <option value="local">Local time</option>
-            <option value="fast">Fast-forward</option>
-            <option value="hold">Fixed time</option>
-          </select>
-          <button id="pause" type="button">Pause scene</button>
-        </div>
       </div>
 
       <div class="bio">
@@ -757,7 +694,7 @@ $('music').onclick=()=>{
 
 
 ;
-// Page-local choice only. Lighting and precipitation are independent.
+// Each visit draws one at random. Lighting and precipitation are independent.
 const climates = {
   rain:  {night:['101931','364761','a16763'],day:['3f5269','839ca9','d1bb99'],weight:.87,label:'Rainy'},
   snow:  {night:['1a2946','61799a','a792a8'],day:['738caa','dae7e9','ffddbb'],weight:.84,label:'Snowy'},
@@ -765,15 +702,9 @@ const climates = {
   clear: {weight:0,label:'Clear'}
 }
 const keysWeather=Object.keys(climates)
-let weather=keysWeather[Math.floor(Math.random()*keysWeather.length)]
-const weatherButtons=[...document.querySelectorAll('[data-climate]')]
-function setWeather(id){
- if(!climates[id])return
- weather=id
- $('art').dataset.weather=id
- $('art').setAttribute('aria-label',climates[id].label+' skies outside a warm train carriage. A long-haired man wearing glasses looks over the city.')
- weatherButtons.forEach(btn=>btn.setAttribute('aria-pressed',String(id===btn.dataset.climate)))
-}
+const weather=keysWeather[Math.floor(Math.random()*keysWeather.length)]
+$('art').dataset.weather=weather
+$('art').setAttribute('aria-label',climates[weather].label+' skies outside a warm train carriage. A long-haired man wearing glasses looks over the city.')
 function skyMix(base,n,night){
  const w=climates[weather]
  if(!w.weight)return base
@@ -783,12 +714,6 @@ function skyMix(base,n,night){
   return Math.round(v+(target-v)*w.weight)
  })
 }
-setWeather(weather)
-weatherButtons.forEach(btn=>btn.onclick=()=>{
- setWeather(btn.dataset.climate)
- sky()
- drawWeather(t)
-})
 // Overlapping distant cloud banks in the same moving world as the skyline.
 $('banks').innerHTML=rep(3,layer=>{
  const y0=[101,82,56][layer],vals=Array.from({length:50},(_,i)=>y0+Math.sin(i*.78+layer)*10+rnd()*15)
@@ -998,11 +923,12 @@ const greeting=(()=>{
 
 ;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+// The visitor's own clock, in their system time zone.
 function localHour(){
  const now=new Date()
  return now.getHours()+now.getMinutes()/60+now.getSeconds()/3600
 }
-let still=reduce.matches,visible=true,clock=localHour(),mode='local',t=0,previous=0
+let still=reduce.matches,visible=true,clock=localHour(),t=0,previous=0
 let progress=0,angle=0,lastPaint=-10,lastHour=-1,dirty=true
 const clamp=x=>Math.min(1,Math.max(0,x))
 const smooth=x=>clamp(x)**2*(3-2*clamp(x))
@@ -1082,11 +1008,6 @@ function sky(){
   const rgb=[0,2,4].map(j=>{const v=s=>parseInt(s[n+1].slice(j,j+2),16);return Math.round(v(a)+(v(b)-v(a))*f)})
   $('art').style.setProperty(name,'rgb('+skyMix(rgb,n,midnight).join(',')+')')
  })
- const minutes=Math.floor(h*60+1e-7)
- const label=String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0')
- $('time').textContent=label
- $('hour').setAttribute('aria-valuetext',label)
- $('hour').value=minutes
  const theta=(h-6)*Math.PI/12
  pos('sun',translate(-24*Math.cos(theta),10-55*Math.sin(theta)))
  pos('moon',translate(23*Math.cos(theta),20+54*Math.sin(theta)))
@@ -1094,27 +1015,19 @@ function sky(){
  lastHour=clock
  selectScore(h)
 }
-function controls(){
+// The scene holds still only for visitors whose system asks for reduced motion.
+function matchMotion(){
+ still=reduce.matches
  document.body.classList.toggle('still',still)
- $('pause').textContent=still?'Play scene':'Pause scene'
- $('speed').value=mode
  dirty=true
 }
-$('pause').onclick=()=>{still=!still;controls()}
-$('speed').onchange=e=>{
- mode=e.target.value
- if(mode==='local')clock=localHour()
- if(mode==='fast')still=false
- controls();sky()
-}
-$('hour').oninput=e=>{clock=Number(e.target.value)/60;mode='hold';controls();sky()}
 function syncTime(){
- if(mode==='local'&&!document.hidden&&(!still||reduce.matches)){clock=localHour();sky()}
+ if(!document.hidden){clock=localHour();sky()}
 }
 setInterval(syncTime,1000)
 document.addEventListener('visibilitychange',syncTime)
 window.addEventListener('pageshow',syncTime)
-reduce.onchange=()=>{still=reduce.matches;controls()}
+reduce.onchange=matchMotion
 // The river stays on screen after the passenger's carriage moves out of view.
 new IntersectionObserver(([e])=>{
  visible=e.isIntersecting
@@ -1128,17 +1041,13 @@ function frame(ms){
  if(ms-lastPaint<30&&!dirty)return
  const dt=Math.min(.065,(ms-previous)/1000)
  previous=lastPaint=ms
- if(!still){
-  t+=dt
-  if(mode==='fast')clock=(clock+dt/8)%24
-  if(mode==='local'&&dirty)clock=localHour()
- }
+ if(!still)t+=dt
  if(Math.abs(lastHour-clock)>.014||dirty)sky()
  rider(dt)
  drawWeather(t)
  dirty=false
 }
-controls()
+matchMotion()
 sky()
 resizeWeather()
 new ResizeObserver(resizeWeather).observe($('art'))

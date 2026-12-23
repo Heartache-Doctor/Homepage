@@ -38,8 +38,8 @@ On Windows, use `npm.cmd` in place of `npm` if PowerShell blocks the npm script.
 
 | File | Responsibility |
 | --- | --- |
-| [src/index.html](src/index.html) | Page title, navigation, player, controls, profile, inner views, CV link and contact footer |
-| [src/styles/layout.css](src/styles/layout.css) | Colors, type, responsive layout, scrolling scenery, weather states and controls |
+| [src/index.html](src/index.html) | Page title, navigation, player, profile, inner views, CV link and contact footer |
+| [src/styles/layout.css](src/styles/layout.css) | Colors, type, responsive layout, scrolling scenery and weather states |
 | [src/styles/greeting.css](src/styles/greeting.css) | Portrait hit area, keyboard focus and captions |
 | [src/styles/navigation.css](src/styles/navigation.css) | Navigation, panel layout, train layers and responsive scene crop |
 | [src/scripts/portrait.js](src/scripts/portrait.js) | SVG layers for the passenger, eyes, hand, earbud and cord |
@@ -59,12 +59,12 @@ The browser scripts share one classic script scope. [tools/render.mjs](tools/ren
 ## Interaction checks
 
 - **Greeting.** Click or tap the portrait, or focus it with Tab and press Enter or Space. Every exchange starts with “Hey, I’m Jin Song.” Activate the portrait again within 4.8 seconds to see Jin’s research introduction on the first exchange of the visit, or a remark about the current weather and time on later exchanges. When the greeting starts fading, the next click starts a fresh greeting. Escape, moving focus away, clicking elsewhere or hiding the tab also ends the current exchange.
-- **Weather.** Each page load randomly selects Rain, Snow, Overcast or Clear. The controls allow manual changes. The page never requests location or weather data.
-- **Clock.** Local time follows the visitor’s system time zone. Dragging the slider enters Fixed time. Fast-forward runs through a day in about 192 seconds. Select Local time to return to the system clock.
-- **Music.** The page opens in silence and the passenger has no earbud in. Playing music puts the earbud in. Pausing removes it. The player works on every view, and Home always matches it on return. Changing weather or time preserves the choice.
-- **Motion.** Pause scene controls visual motion independently of music. A system preference for reduced motion starts the scene paused. The text interaction remains available.
+- **Weather.** Each page load randomly selects Rain, Snow, Overcast or Clear. The weather stays the same until the next load. The page never requests location or weather data.
+- **Clock.** The scene always follows the visitor’s clock in their system time zone. To preview another hour, run `localHour = () => 21.5` in the browser console. Reload to undo it.
+- **Music.** The page opens in silence and the passenger has no earbud in. Playing music puts the earbud in. Pausing removes it. The player works on every view, and Home always matches it on return.
+- **Motion.** The scene moves unless the visitor’s system asks for reduced motion. Music and the text interaction remain available in both cases.
 
-After changing the layout, check a narrow phone and a desktop viewport. Verify that the portrait responds inside the center window, captions stay legible and the controls fit. Test the slider on both sides of 06:00 and 18:00 with sound enabled. These browser checks complement the automated tests.
+After changing the layout, check a narrow phone and a desktop viewport. Verify that the portrait responds inside the center window, captions stay legible and the navigation fits. Preview both sides of 06:00 and 18:00 with sound enabled. These browser checks complement the automated tests.
 
 ## Assets and credits
 

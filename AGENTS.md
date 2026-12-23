@@ -17,8 +17,8 @@
 - Preserve the warm, quietly solitary mood of the illustrated train. Use amber window light, deep blue shadows, subtle grain and a flat print aesthetic. Keep the long-haired passenger with glasses and the hand illustration visually consistent.
 - Give academic content a clear reading order and direct navigation. Let the visual mood stand on its own without turning it into a research narrative.
 - Keep the portrait greeting optional. Every exchange starts with “Hey, I’m Jin Song.” A second click, tap or keyboard activation before the greeting fades shows the research introduction on the first exchange of the visit and a time- and weather-specific remark on later exchanges. Once the greeting starts fading, the next click starts a new greeting. Preserve the glance and nod. Keep essential information available outside the interaction.
-- Use the visitor’s system time zone. Choose rain, snow, overcast or clear skies at random on load without requesting location. Preserve manual controls and reduced-motion support.
-- Preserve the approved piano arrangements and matching beat maps. Play *It Must Be Love* from 06:00 to 18:00 and *Soirée* overnight. Start in silence with the earbud out. Only the player button starts music. Keep playback, the earbud gesture and beat-synced movement coordinated. Pause scene and pause music remain independent.
+- Use the visitor’s system time zone. Choose rain, snow, overcast or clear skies at random on load without requesting location. The page has no weather, time or pause-scene controls. Preserve reduced-motion support.
+- Preserve the approved piano arrangements and matching beat maps. Play *It Must Be Love* from 06:00 to 18:00 and *Soirée* overnight. Start in silence with the earbud out. Only the player button starts music. Keep playback, the earbud gesture and beat-synced movement coordinated.
 
 ## Project workflow
 

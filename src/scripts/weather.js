@@ -1,4 +1,4 @@
-// Page-local choice only. Lighting and precipitation are independent.
+// Each visit draws one at random. Lighting and precipitation are independent.
 const climates = {
   rain:  {night:['101931','364761','a16763'],day:['3f5269','839ca9','d1bb99'],weight:.87,label:'Rainy'},
   snow:  {night:['1a2946','61799a','a792a8'],day:['738caa','dae7e9','ffddbb'],weight:.84,label:'Snowy'},
@@ -6,15 +6,9 @@ const climates = {
   clear: {weight:0,label:'Clear'}
 }
 const keysWeather=Object.keys(climates)
-let weather=keysWeather[Math.floor(Math.random()*keysWeather.length)]
-const weatherButtons=[...document.querySelectorAll('[data-climate]')]
-function setWeather(id){
- if(!climates[id])return
- weather=id
- $('art').dataset.weather=id
- $('art').setAttribute('aria-label',climates[id].label+' skies outside a warm train carriage. A long-haired man wearing glasses looks over the city.')
- weatherButtons.forEach(btn=>btn.setAttribute('aria-pressed',String(id===btn.dataset.climate)))
-}
+const weather=keysWeather[Math.floor(Math.random()*keysWeather.length)]
+$('art').dataset.weather=weather
+$('art').setAttribute('aria-label',climates[weather].label+' skies outside a warm train carriage. A long-haired man wearing glasses looks over the city.')
 function skyMix(base,n,night){
  const w=climates[weather]
  if(!w.weight)return base
@@ -24,12 +18,6 @@ function skyMix(base,n,night){
   return Math.round(v+(target-v)*w.weight)
  })
 }
-setWeather(weather)
-weatherButtons.forEach(btn=>btn.onclick=()=>{
- setWeather(btn.dataset.climate)
- sky()
- drawWeather(t)
-})
 // Overlapping distant cloud banks in the same moving world as the skyline.
 $('banks').innerHTML=rep(3,layer=>{
  const y0=[101,82,56][layer],vals=Array.from({length:50},(_,i)=>y0+Math.sin(i*.78+layer)*10+rnd()*15)
