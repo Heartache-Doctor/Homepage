@@ -20,7 +20,7 @@ function setupNavigation() {
   function matchLight() {
     root.dataset.sky = weather
     for (const id of ['coaches', 'front']) $(id).dataset.weather = weather
-    for (const token of ['--zenith', '--horizon', '--low', '--night']) {
+    for (const token of ['--zenith', '--horizon', '--low', '--night', '--lamps']) {
       root.style.setProperty(token, $('art').style.getPropertyValue(token))
     }
   }

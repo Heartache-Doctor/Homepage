@@ -60,6 +60,10 @@ test('the scene follows the local clock and a random sky without a control panel
     /weather = kinds\[Math\.floor\(Math\.random\(\) \* kinds\.length\)\]/
   )
   assert.match(read('src/scripts/motion.js').toString(), /now\.getHours\(\)/)
+  // Streetlights follow the same clock in every view.
+  assert.match(read('src/scripts/motion.js').toString(), /setProperty\('--lamps'/)
+  assert.match(read('src/scripts/navigation.js').toString(), /'--lamps'/)
+  assert.match(html, /\.lamplight \{\s*opacity: var\(--lamps\);/)
 })
 
 test('the preview and portable build include the same scene and navigation sources', () => {

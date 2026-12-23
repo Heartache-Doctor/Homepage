@@ -148,8 +148,8 @@
 #sun {
   opacity: calc(1 - var(--night));
 }
-.coach-light {
-  opacity: calc(0.16 + var(--night) * 0.84);
+.lamplight {
+  opacity: var(--lamps);
 }
 .reflections {
   opacity: calc(0.28 + var(--night) * 0.58);

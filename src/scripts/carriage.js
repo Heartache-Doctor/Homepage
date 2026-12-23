@@ -13,6 +13,8 @@ const ramp = (id, colors) =>
   `<linearGradient id="${id}" x2="0" y2="1">${colors.map((c, i) => `<stop offset="${i / (colors.length - 1)}" stop-color="${c}"/>`).join('')}</linearGradient>`
 const halo = (id, c, o) =>
   `<radialGradient id="${id}"><stop stop-color="${c}" stop-opacity="${o}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`
+// Outdoor lights, off during the day.
+const lamplight = svg => `<g class="lamplight">${svg}</g>`
 const blocks = rep(75, i => {
   const x = i * 32,
     w = 14 + 18 * rnd(),
@@ -44,24 +46,25 @@ ${rep(19, j => {
   let t = j / 18,
     h = 86 + 260 * t * (1 - t)
   return (
-    r(109 + (j * 222) / 18, h, 1, 174 - h, '#30273b') + dot(109 + (j * 222) / 18, h, 1.7, '#ffdb84')
+    r(109 + (j * 222) / 18, h, 1, 174 - h, '#30273b') +
+    lamplight(dot(109 + (j * 222) / 18, h, 1.7, '#ffdb84'))
   )
 })}
-${r(0, 171, 460, 6, '#29283e')}${rep(27, j => dot(j * 17, 170, 1.5, '#ffbc60'))}</g>`
+${r(0, 171, 460, 6, '#29283e')}${lamplight(rep(27, j => dot(j * 17, 170, 1.5, '#ffbc60')))}</g>`
 const waterfront = `${blocks}${r(0, 182, 2400, 7, '#283047')}
 ${r(0, 189, 2400, 70, 'url(#water)')}
 ${rep(210, i => r(i * 11.4, 190 + rnd() * 43, 4 + rnd() * 25, 1, '#ffe2ad', rnd() * 0.36))}
 ${rep(40, i => {
   const x = 21 + i * 60
-  return (
+  return lamplight(
     dot(x, 182, 2.5, '#ffda86') +
-    dot(x, 182, 12, 'url(#lamp)') +
-    rep(6, k => r(x - 4 + rnd() * 6, 190 + 6 * k, rnd() * 16, 2, '#ffc579', rnd() * 0.8))
+      dot(x, 182, 12, 'url(#lamp)') +
+      rep(6, k => r(x - 4 + rnd() * 6, 190 + 6 * k, rnd() * 16, 2, '#ffc579', rnd() * 0.8))
   )
 })}
 ${bridge}
 <g transform="translate(1810 0)"><circle cx="110" cy="128" r="52" stroke="#34304a" stroke-width="3" fill="none"/>
-${rep(24, i => `<g transform="rotate(${i * 15} 110 128)">${edge('M110 76V128', '#443b55', 0.8)}${dot(110, 76, 3, '#ffce90')}</g>`)}
+${rep(24, i => `<g transform="rotate(${i * 15} 110 128)">${edge('M110 76V128', '#443b55', 0.8)}${lamplight(dot(110, 76, 3, '#ffce90'))}</g>`)}
 ${edge('M85 184L110 128L136 184', '#282638', 4)}</g>`
 const track =
   rep(12, i => {
@@ -88,9 +91,12 @@ const track =
     return (
       r(x, y, 3, 235, '#2c2635') +
       edge(`M${x} ${y + 21}q0 -23 27 -23`, '#292635', 3) +
-      r(x + 17, y - 3, 22, 4, '#ffeaab') +
-      dot(x + 28, y, 47, 'url(#lamp)') +
-      dot(x + 28, y, 5, '#ffefae')
+      r(x + 17, y - 3, 22, 4, '#5b5668') +
+      lamplight(
+        r(x + 17, y - 3, 22, 4, '#ffeaab') +
+          dot(x + 28, y, 47, 'url(#lamp)') +
+          dot(x + 28, y, 5, '#ffefae')
+      )
     )
   }) +
   r(0, 215, 2400, 5, '#1c2236') +

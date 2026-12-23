@@ -144,6 +144,8 @@ function sky() {
   pos('sun', translate(-24 * Math.cos(theta), 10 - 55 * Math.sin(theta)))
   pos('moon', translate(23 * Math.cos(theta), 20 + 54 * Math.sin(theta)))
   $('art').style.setProperty('--night', midnight)
+  // Streetlights go out after sunrise and are back on by 17:00, when the evening remarks begin.
+  $('art').style.setProperty('--lamps', 1 - smooth(h - 6.5) + smooth((h - 16.5) / 0.5))
   selectScore(h)
 }
 
