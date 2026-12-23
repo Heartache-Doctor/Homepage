@@ -1,0 +1,218 @@
+/* Illustration: the train, the river behind it, weather and light. */
+:root {
+  --height: clamp(280px, 25.695vw, 550px);
+}
+.carriage {
+  position: relative;
+  height: var(--height);
+  overflow: hidden;
+  isolation: isolate;
+}
+#convoy {
+  position: absolute;
+  left: 50%;
+  width: max(100%, calc(var(--height) * 3.891892));
+  height: 100%;
+  translate: -50% 0;
+}
+#coaches {
+  position: absolute;
+  right: calc(100% - 1px);
+  width: calc(100% * var(--extension));
+  height: 100%;
+}
+#front {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: calc(100% - 0.5px);
+  height: 100%;
+}
+.returning #front {
+  display: block;
+}
+.returning .bio {
+  position: absolute;
+  inset-inline: 0;
+}
+#art {
+  --vapour: #9ab1ce;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+#art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#weatherFx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#plate,
+#plate svg,
+#current,
+#air {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* One grain layer at a time, so it never doubles while the train moves. */
+#art:after,
+#plate:after,
+.travelling .carriage:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grain);
+  opacity: 0.32;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+#plate:after {
+  opacity: 0.31;
+}
+.travelling #plate:after,
+.travelling #art:after {
+  display: none;
+}
+
+/* Passing scenery */
+.landscape {
+  animation: roll 175s linear infinite;
+}
+.banks {
+  animation: roll 105s linear infinite;
+}
+.waterfront {
+  animation: roll 66s linear infinite;
+}
+.track {
+  animation: roll 15s linear infinite;
+}
+.pass {
+  animation: glide 6.3s -1.35s linear infinite;
+}
+
+@keyframes roll {
+  to {
+    transform: translateX(-2400px);
+  }
+}
+
+@keyframes glide {
+  from {
+    transform: translateX(1660px);
+  }
+  to {
+    transform: translateX(-210px);
+  }
+}
+.still #art *,
+.inside #art *,
+#art.away * {
+  animation-play-state: paused;
+}
+#world .overcast,
+.clear .highCloud {
+  will-change: transform;
+}
+
+/* Precipitation hands over from the windows to the open river view. */
+.inside #convoy {
+  visibility: hidden;
+}
+#air,
+.travelling #weatherFx {
+  visibility: hidden;
+}
+.travelling #air,
+.inside #air,
+.returning #weatherFx {
+  visibility: visible;
+}
+
+/* Day and night */
+#stars,
+#moon,
+#world .night-sky {
+  opacity: var(--night);
+}
+#sun {
+  opacity: calc(1 - var(--night));
+}
+.coach-light {
+  opacity: calc(0.16 + var(--night) * 0.84);
+}
+.reflections {
+  opacity: calc(0.28 + var(--night) * 0.58);
+}
+
+/* Weather */
+.valley,
+.fogged,
+.banks {
+  opacity: 0;
+}
+[data-weather='rain'] .banks {
+  opacity: 0.62;
+}
+[data-weather='rain'] .valley {
+  opacity: 0.35;
+}
+[data-weather='rain'] .fogged {
+  opacity: 0.54;
+}
+[data-weather='snow'] .banks {
+  opacity: 0.21;
+}
+[data-weather='snow'] .valley {
+  opacity: 0.5;
+}
+[data-weather='snow'] .fogged {
+  opacity: 0.75;
+}
+[data-weather='cloud'] {
+  --vapour: #debbc2 !important;
+}
+[data-weather='cloud'] .banks {
+  opacity: 1;
+}
+[data-weather='cloud'] .valley {
+  opacity: 0.34;
+}
+[data-weather='clear'] .orb {
+  opacity: 0.98;
+}
+#art:not([data-weather='clear']) :is(.litCloud, #stars, .celestial) {
+  display: none;
+}
+:is(#coaches, #front) :is(.wet, .frost) {
+  display: none;
+}
+[data-sky='snow'] :is(#coaches, #front) .frost,
+[data-sky='rain'] :is(#coaches, #front) .wet {
+  display: block;
+}
+#world .overcast {
+  opacity: 0;
+}
+body:not([data-sky='clear']) #world .overcast {
+  opacity: 0.76;
+}
+body:not([data-sky='clear']) #world .clear {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --height: min(77vw, 360px);
+  }
+}

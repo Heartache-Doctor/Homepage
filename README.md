@@ -1,74 +1,73 @@
-# Night Train · Jin Song
+# Night Train
 
-The site has three English-language views. Home, Research and Projects share one illustrated scene and music player. Each view has its own URL. The portrait greeting is optional.
+The personal homepage of Jin Song, set in an illustrated night train.
 
-**Open [index.html](index.html) directly in a modern browser.** It contains the artwork, piano loops, beat maps, font, styles and scripts. It works offline, including when copied to another folder on its own. The footer on every view holds Jin’s email and profile links.
+The train follows the visitor's local time, from dawn to night, and each visit brings rain, snow, clouds or a clear sky. Home, Research and Projects share one moving scene. Click the passenger to say hello, or press play and they put in an earbud.
 
-The page text in [src/index.html](src/index.html) is written for the site and approved by Jin. Keep its facts consistent with [CV.pdf](CV.pdf). The CV link downloads that PDF, which stays separate from the portable HTML. **When deploying, upload `index.html` and `CV.pdf` to the same folder.** All site paths are relative, so any folder works.
+The site is plain HTML, CSS and JavaScript with no dependencies. The build puts everything into one [index.html](index.html), so you can open that file directly in a browser, even offline. Only the CV download needs [CV.pdf](CV.pdf) next to it.
 
-## Navigation
+## Run it locally
 
-| Destination | URL suffix | Behavior |
-| --- | --- | --- |
-| Home | `#/home` or no fragment | The train returns from the left and stops at the original portrait. |
-| Research | `#/research` | Ongoing research and publications |
-| Projects | `#/projects` | Startup and projects |
-| CV | `./CV.pdf` | Download without changing the current view |
-
-On leaving Home, the train takes 1.5 seconds to depart. The page then scrolls past the first third of the city illustration. The navigation stays pinned to the top of the window while scrolling. Switching between inner views lights the bridge in the direction of travel. Browser back and forward preserve the active scene and player.
-
-## Edit and preview
-
-Use Node.js with npm for development. The project was tested with Node.js 24.18.0 and uses only built-in modules. No package installation, API keys or network access are required.
-
-1. Open a terminal in the project root and run `npm start`.
-2. Open [http://127.0.0.1:4173](http://127.0.0.1:4173). Edit files under `src/` or `assets/`, save and refresh the browser. The preview server renders from source on every request. Press Ctrl+C to stop it.
-3. Run the following commands from the project root to refresh and check the portable copy.
+You need [Node.js](https://nodejs.org). There is nothing to install.
 
 ```sh
-npm run build
-npm test
+npm start        # preview at http://127.0.0.1:4173
+npm run build    # write index.html
+npm test         # check the build
 ```
 
-The build overwrites the root `index.html` (about 22.4 MiB). Keep edits in the source files. Opening `src/index.html` directly will show an unstyled template. The preview server leaves the portable file unchanged until you build it. The build and tests work without local design studies or browser screenshots. Git ignores those folders (`prototypes/` and `output/`).
+The preview reads the source files on every request, so save and refresh to see a change. If PowerShell blocks `npm`, use `npm.cmd`.
 
-On Windows, use `npm.cmd` in place of `npm` if PowerShell blocks the npm script. The equivalent commands are `node tools/preview.mjs`, `node tools/build.mjs` and `node --test tests/site.test.mjs`. To change the preview port in PowerShell, set `$env:PORT = 4174` before starting the server.
+## Edit the site
 
-## Where to make changes
+**Edit `src/`, not the `index.html` in the root folder. Every build overwrites that file.**
 
-| File | Responsibility |
+| To change | Edit |
 | --- | --- |
-| [src/index.html](src/index.html) | Page title, navigation, player, profile, inner views, CV link and contact footer |
-| [src/styles/layout.css](src/styles/layout.css) | Colors, type, responsive layout, scrolling scenery and weather states |
-| [src/styles/greeting.css](src/styles/greeting.css) | Portrait hit area, keyboard focus and captions |
-| [src/styles/navigation.css](src/styles/navigation.css) | Navigation, panel layout, train layers and responsive scene crop |
-| [src/scripts/portrait.js](src/scripts/portrait.js) | SVG layers for the passenger, eyes, hand, earbud and cord |
-| [src/scripts/carriage.js](src/scripts/carriage.js) | Train, windows, city, river, bridge and grain |
-| [src/scripts/music.js](src/scripts/music.js) | Web Audio playback, track selection and beat lookup |
-| [src/scripts/weather.js](src/scripts/weather.js) | Random weather, palettes, clouds, rain and snow |
-| [src/scripts/greeting.js](src/scripts/greeting.js) | English dialogue, timing, dismissal, gaze and nod |
-| [src/scripts/motion.js](src/scripts/motion.js) | Local clock, sky, animation loop, earphone gesture and startup |
-| [src/scripts/coaches.js](src/scripts/coaches.js) | Additional carriages and the arriving cab, reusing Home’s window artwork |
-| [src/scripts/river.js](src/scripts/river.js) | Skyline, bridge, reflections and precipitation outside the train |
-| [src/scripts/navigation.js](src/scripts/navigation.js) | Routes, history, entry and departure, bridge lights and reading position |
-| [tools/render.mjs](tools/render.mjs) | Script order, asset paths and inlining for both preview and build |
-| [tests/site.test.mjs](tests/site.test.mjs) | Build freshness, script syntax, embedded assets, language, navigation and audio timing |
+| Text and links | [src/index.html](src/index.html) |
+| What the passenger says | [src/scripts/greeting.js](src/scripts/greeting.js) |
+| Colors, type and page layout | [src/styles/layout.css](src/styles/layout.css) |
+| The CV | Replace [CV.pdf](CV.pdf) and keep the name |
 
-The browser scripts share one classic script scope. [tools/render.mjs](tools/render.mjs) defines the load order. Keep the `<!-- STYLES -->` and `<!-- SCRIPTS -->` insertion points in the template. The portrait overlay and weather canvas follow the same 1440 × 370 SVG crop. Check both if changing the scene dimensions.
+To add a project, copy the InterFlow AI `<article>` in `src/index.html` into the empty `<div>` under the second "Projects" heading. Then run the build and the tests.
 
-## Interaction checks
+## Publish
 
-- **Greeting.** Click or tap the portrait, or focus it with Tab and press Enter or Space. Every exchange starts with “Hey, I’m Jin Song.” Activate the portrait again within 4.8 seconds to see Jin’s research introduction on the first exchange of the visit, or a remark about the current weather and time on later exchanges. When the greeting starts fading, the next click starts a fresh greeting. Escape, moving focus away, clicking elsewhere or hiding the tab also ends the current exchange.
-- **Weather.** Each page load randomly selects Rain, Snow, Overcast or Clear. The weather stays the same until the next load. The page never requests location or weather data.
-- **Clock.** The scene always follows the visitor’s clock in their system time zone. To preview another hour, run `localHour = () => 21.5` in the browser console. Reload to undo it.
-- **Music.** The page opens in silence and the passenger has no earbud in. Playing music puts the earbud in. Pausing removes it. The player works on every view, and Home always matches it on return.
-- **Motion.** The scene moves unless the visitor’s system asks for reduced motion. Music and the text interaction remain available in both cases.
+Upload `index.html` and `CV.pdf` to the same folder on any static host. All paths are relative, so a subfolder works too.
 
-After changing the layout, check a narrow phone and a desktop viewport. Verify that the portrait responds inside the center window, captions stay legible and the navigation fits. Preview both sides of 06:00 and 18:00 with sound enabled. These browser checks complement the automated tests.
+## How it is organized
 
-## Assets and credits
+```text
+index.html          Built page, ready to publish
+CV.pdf              CV offered in the navigation
+src/index.html      Page content
+src/styles/         layout: page · scene: illustration · greeting: captions
+src/scripts/        Scene, music and navigation
+assets/             Artwork, piano loops, beat times and font
+tools/              Preview server and build
+tests/              Automated checks
+```
 
-- [assets/art](assets/art) contains the finished passenger and hand illustrations. The original personal photos are unnecessary for the build and are excluded.
-- [assets/audio](assets/audio) contains the approved solo piano loops. `It-Must-Be-Love.wav` plays from 06:00 to just before 18:00. `Soiree.wav` plays overnight. The loops use rendered piano samples. Each array in [beats.json](assets/audio/beats.json) contains 96 beat positions in seconds and the loop endpoint. Keep each WAV paired with its timing data so the head movement stays in sync.
-- Check permissions for the underlying compositions before public distribution.
-- [Instrument Sans](assets/fonts/instrument-sans/) is a local variable Latin font from `@fontsource-variable/instrument-sans` 5.3.1. The [SIL Open Font License](assets/fonts/instrument-sans/OFL.txt) is included in the portable page.
+The scripts share one scope and load in this order, set in [tools/render.mjs](tools/render.mjs):
+
+| Script | Role |
+| --- | --- |
+| `portrait.js` | The passenger's eyes, hand, earbud and cord |
+| `carriage.js` | Drawing helpers, the Home carriage and the city outside |
+| `music.js` | Player, day and night loops, beat position |
+| `weather.js` | Random weather, sky tints, rain and snow |
+| `greeting.js` | Dialogue, glance and nod |
+| `motion.js` | Local clock, sky colors and the animation loop |
+| `coaches.js` | The rest of the train |
+| `river.js` | The river view behind the inner pages |
+| `navigation.js` | Routes and the transitions between views |
+
+## Good to know
+
+- **Time.** The page uses the clock and time zone of the visitor's device. It never asks for their location. To preview another hour, run `localHour = () => 21.5` in the browser console. Reload to undo it.
+- **Music.** The page is silent until the visitor presses play. One loop plays from 06:00 to 18:00 and the other overnight. The passenger nods along using [beats.json](assets/audio/beats.json), so replace a loop and its beat times together.
+- **Reduced motion.** If the visitor's system asks for less motion, the scene stays still. Music, dialogue and navigation still work.
+
+## Credits
+
+The typeface is [Instrument Sans](https://github.com/Instrument/instrument-sans), used under the [SIL Open Font License](assets/fonts/instrument-sans/OFL.txt).

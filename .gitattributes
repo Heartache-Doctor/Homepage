@@ -1,6 +1,3 @@
-# Keep the portable build byte-identical on Windows and other platforms.
-*.html text eol=lf
-*.js text eol=lf
-*.mjs text eol=lf
-*.css text eol=lf
-*.txt text eol=lf
+# The build must be byte-identical on every platform.
+* text=auto eol=lf
+*.pdf binary

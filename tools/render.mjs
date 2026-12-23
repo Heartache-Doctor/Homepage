@@ -4,20 +4,31 @@ const file = path => new URL('../' + path, import.meta.url)
 const text = path => readFileSync(file(path), 'utf8')
 const base64 = path => readFileSync(file(path)).toString('base64')
 
-// Navigation mounts the extra carriages and river after Home has initialized.
+// The scripts share one scope, so this order matters. Navigation comes last
+// and mounts the extra carriages and the river.
 const order = [
-  'portrait', 'carriage', 'music', 'weather', 'greeting', 'motion',
-  'coaches', 'river', 'navigation'
+  'portrait',
+  'carriage',
+  'music',
+  'weather',
+  'greeting',
+  'motion',
+  'coaches',
+  'river',
+  'navigation'
 ]
 
 export function render() {
   const font = 'assets/fonts/instrument-sans/'
   const styles = [
     '/*\n' + text(font + 'OFL.txt') + '\n*/',
-    text(font + 'font.css').replace('./latin.woff2', 'data:font/woff2;base64,' + base64(font + 'latin.woff2')),
+    text(font + 'font.css').replace(
+      './latin.woff2',
+      'data:font/woff2;base64,' + base64(font + 'latin.woff2')
+    ),
     text('src/styles/layout.css'),
-    text('src/styles/greeting.css'),
-    text('src/styles/navigation.css')
+    text('src/styles/scene.css'),
+    text('src/styles/greeting.css')
   ].join('\n')
 
   const assets = {
@@ -27,7 +38,8 @@ export function render() {
     __NIGHT__: base64('assets/audio/Soiree.wav'),
     __TIMING__: JSON.stringify(JSON.parse(text('assets/audio/beats.json')))
   }
-  const scripts = order.map(name => text('src/scripts/' + name + '.js'))
+  const scripts = order
+    .map(name => text('src/scripts/' + name + '.js'))
     .join('\n;\n')
     .replace(/__[A-Z]+__/g, key => {
       if (!Object.hasOwn(assets, key)) throw new Error('Unknown asset ' + key)
@@ -38,4 +50,3 @@ export function render() {
     .replace('<!-- STYLES -->', () => '<style>\n' + styles + '\n</style>')
     .replace('<!-- SCRIPTS -->', () => '<script>\n' + scripts + '\n</script>')
 }
-

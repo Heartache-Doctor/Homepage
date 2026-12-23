@@ -1,26 +1,96 @@
-.carriage{position:relative;overflow:hidden}
-#pane{
- position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;
- border-radius:var(--corner);overflow:hidden;user-select:none
+/* Portrait greeting: hit area, focus ring and captions. */
+#pane {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  border-radius: var(--corner);
+  overflow: hidden;
+  user-select: none;
 }
-#hello{
- position:absolute;bottom:0;left:12%;height:90%;width:59%;
- pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
- clip-path:polygon(0 100%,5% 89%,13% 77%,8% 66%,17% 45%,23% 20%,32% 7%,48% 0,66% 3%,77% 11%,84% 28%,91% 47%,95% 72%,91% 80%,99% 90%,100% 100%);
+#hello {
+  position: absolute;
+  bottom: 0;
+  left: 12%;
+  height: 90%;
+  width: 59%;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  clip-path: polygon(
+    0 100%,
+    5% 89%,
+    13% 77%,
+    8% 66%,
+    17% 45%,
+    23% 20%,
+    32% 7%,
+    48% 0,
+    66% 3%,
+    77% 11%,
+    84% 28%,
+    91% 47%,
+    95% 72%,
+    91% 80%,
+    99% 90%,
+    100% 100%
+  );
 }
-#pane:has(#hello:focus-visible){box-shadow:inset 0 0 0 3px #ffdea0}
-#hello:focus-visible{outline:0}
-#subtitle{
- position:absolute;inset:auto 0 0;height:44%;display:flex;align-items:flex-end;
- justify-content:center;padding:0 4% 5.3%;
- font:550 clamp(15px, var(--subSize),26px)/1.24 "Instrument Sans",Arial,sans-serif;
- letter-spacing:.002em;text-align:center;text-wrap:balance;
- color:#fff0ce;text-shadow:0 1px 3px #0a0b14,0 0 8px #070918;
- background:linear-gradient(transparent 0%,rgba(12,14,29,.38) 41%,rgba(9,13,26,.83) 92%);
- opacity:0;transition:opacity .28s ease
+#pane:has(#hello:focus-visible) {
+  box-shadow: inset 0 0 0 3px #ffdea0;
 }
-#subtitle.is-talking{opacity:1}
-#subtitle span{animation:caption-in .29s ease-out both}
-@keyframes caption-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
-.still #subtitle,.still #subtitle span{transition:none;animation:none}
-@media(prefers-reduced-motion:reduce){#subtitle,#subtitle span{transition:none;animation:none}}
+#hello:focus-visible {
+  outline: 0;
+}
+#subtitle {
+  position: absolute;
+  inset: auto 0 0;
+  height: 44%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 4% 5.3%;
+  font:
+    550 clamp(15px, var(--subSize), 26px)/1.24 'Instrument Sans',
+    Arial,
+    sans-serif;
+  letter-spacing: 0.002em;
+  text-align: center;
+  text-wrap: balance;
+  color: #fff0ce;
+  text-shadow:
+    0 1px 3px #0a0b14,
+    0 0 8px #070918;
+  background: linear-gradient(
+    transparent 0%,
+    rgba(12, 14, 29, 0.38) 41%,
+    rgba(9, 13, 26, 0.83) 92%
+  );
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+#subtitle.is-talking {
+  opacity: 1;
+}
+#subtitle span {
+  animation: caption-in 0.29s ease-out both;
+}
+
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #subtitle,
+  #subtitle span {
+    transition: none;
+    animation: none;
+  }
+}

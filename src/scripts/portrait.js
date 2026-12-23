@@ -44,4 +44,3 @@ const portrait = `
  </g>
 </g>
 </g>`
-

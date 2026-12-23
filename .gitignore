@@ -1,3 +1,10 @@
-# Local design studies, the original HTML backup and browser captures
+# Design studies and browser captures
 /prototypes/
 /output/
+
+# Local tool settings and notes for AI assistants
+/.claude/
+/AGENTS.md
+
+.DS_Store
+Thumbs.db
